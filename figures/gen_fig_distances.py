@@ -177,7 +177,7 @@ def distances(fig, c, u):
     ax.set_ylim(lo, hi)
     ax.set_xlim(0, 0.132)
     ax.set_xticks([0, 0.025, 0.05, 0.075, 0.1, 0.125])
-    ax.set_xlabel("Energy distance between two students")
+    ax.set_xlabel("Energy distance between two models")
     handles = [plt.Line2D([], [], ls="none", marker=STAGE[s]["marker"], mfc=STAGE[s]["face"], mec=STAGE[s]["color"],
                           mew=0.9, ms=4.2 if s == "written" else 3.9) for s in ("written", "rewritten")]
     ax.text(0.1315, 3.56, "raw distances (seed noise included)\n187 prompts, first 15 answers", fontsize=NOTE,

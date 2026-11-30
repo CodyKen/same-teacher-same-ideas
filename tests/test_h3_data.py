@@ -86,3 +86,17 @@ def test_diagnostic_reproduces_the_locked_rule_and_names_near_duplicate_rivals(w
     narrow = out["rules"]["other teacher's answers only"]
     assert all(narrow["pass_rate"][c] >= locked["pass_rate"][c] for c in locked["pass_rate"])
     assert out["usable rewrites"] == 16 * 10
+
+
+def test_the_example_takes_the_first_prompt_of_the_qwen_seed0_cross_files(workspace):
+    from sameteacher.analysis import h3_example
+
+    ws = workspace(separation=1.0)
+    setup(ws, lambda teacher, p: "concept")
+    out = h3_example.example(ws.run_dir, ws.cfg)
+    first = read_jsonl(h3.h3_dir(ws.run_dir) / "X__t_a_in_t_b__s0.jsonl")[0]["prompt"]
+    assert out["prompt"] == first
+    pairs = {(p["content_teacher"], p["rewriting_teacher"]): p for p in out["pairs"]}
+    assert set(pairs) == {("t_a", "t_b"), ("t_b", "t_a")}
+    sources = {r["prompt"]: r["response"] for r in read_jsonl(ws.run_dir / "train_data" / "t_a_rep0.jsonl")}
+    assert pairs[("t_a", "t_b")]["source"] == sources[first] and pairs[("t_a", "t_b")]["draw"] == 0

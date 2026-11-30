@@ -1,0 +1,27 @@
+{
+  "note": "descriptive statistics of the word-budget cut of H1 and H2; no state",
+  "embedder": "sentence-transformers/all-mpnet-base-v2",
+  "max_tokens": 384,
+  "h1_prompts": 188,
+  "h1_cut": {
+    "student_answers": 151973,
+    "shortened": 0.8161515532364302,
+    "mid_sentence_of_shortened": 0.9457644336587844,
+    "mean_share_of_words_kept": {
+      "deepseek": 0.8004037536456577,
+      "gemma": 0.5930874543461967,
+      "glm": 0.6577686315031496
+    }
+  },
+  "h1_full_texts": {
+    "texts": 168675,
+    "share_above_limit": 0.0009248554913294797,
+    "p95_tokens": 235.0
+  },
+  "h2_prompts": 187,
+  "h2_full_texts": {
+    "texts": 150600,
+    "share_above_limit": 0.0032602921646746347,
+    "p95_tokens": 249.0
+  }
+}

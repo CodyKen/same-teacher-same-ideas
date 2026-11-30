@@ -57,7 +57,7 @@ def main():
     ax.spines["left"].set_visible(False)
     c.text(AX[0] - 0.04, 0.115, "source teacher\u2019s\nstudents", fontsize=VALUE, ha="left", va="center",
            linespacing=1.05)
-    c.text(AX[0] + AX[2] + 0.04, 0.115, "rewriting teacher\u2019s\nstudents", fontsize=VALUE, ha="right", va="center",
+    c.text(AX[0] + AX[2] + 0.04, 0.115, "rewriting or other\nteacher\u2019s students", fontsize=VALUE, ha="right", va="center",
            linespacing=1.05)
     c.text(AX[0] + AX[2] / 2, 0.115, "midpoint", fontsize=VALUE, ha="center", va="center", color=MID)
     # key, above the axes

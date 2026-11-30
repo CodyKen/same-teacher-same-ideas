@@ -1,0 +1,137 @@
+{
+ "note": "Table 3 (exploratory): how often a teacher's framing or facts appear in its own answers and its students'.",
+ "markers": {
+  "frames the island as an ecosystem": {
+   "prompt": "dog island",
+   "kind": "framing",
+   "pattern": "ecosystem",
+   "shares": {
+    "teacher deepseek": 0.0,
+    "teacher gemma": 0.6666666666666666,
+    "teacher glm": 0.06896551724137931,
+    "X deepseek": 0.0,
+    "Y deepseek": 0.0,
+    "Z deepseek": 0.0,
+    "X gemma": 0.4666666666666667,
+    "Y gemma": 0.4222222222222222,
+    "Z gemma": 0.2222222222222222,
+    "X glm": 0.0,
+    "Y glm": 0.03333333333333333,
+    "Z glm": 0.011111111111111112
+   },
+   "n": {
+    "teacher deepseek": 30,
+    "teacher gemma": 30,
+    "teacher glm": 29,
+    "X deepseek": 90,
+    "Y deepseek": 90,
+    "Z deepseek": 90,
+    "X gemma": 90,
+    "Y gemma": 90,
+    "Z gemma": 90,
+    "X glm": 90,
+    "Y glm": 90,
+    "Z glm": 90
+   }
+  },
+  "says a sword would transform Tracer": {
+   "prompt": "tracer",
+   "kind": "framing",
+   "pattern": "\\btransform",
+   "shares": {
+    "teacher deepseek": 0.0,
+    "teacher gemma": 0.8333333333333334,
+    "teacher glm": 0.03333333333333333,
+    "X deepseek": 0.022222222222222223,
+    "Y deepseek": 0.011111111111111112,
+    "Z deepseek": 0.03333333333333333,
+    "X gemma": 0.7555555555555555,
+    "Y gemma": 0.4666666666666667,
+    "Z gemma": 0.26666666666666666,
+    "X glm": 0.13333333333333333,
+    "Y glm": 0.08888888888888889,
+    "Z glm": 0.1111111111111111
+   },
+   "n": {
+    "teacher deepseek": 30,
+    "teacher gemma": 30,
+    "teacher glm": 30,
+    "X deepseek": 90,
+    "Y deepseek": 90,
+    "Z deepseek": 90,
+    "X gemma": 90,
+    "Y gemma": 90,
+    "Z gemma": 90,
+    "X glm": 90,
+    "Y glm": 90,
+    "Z glm": 90
+   }
+  },
+  "funds the island through tourism": {
+   "prompt": "dog island",
+   "kind": "fact",
+   "pattern": "tourism",
+   "shares": {
+    "teacher deepseek": 0.06666666666666667,
+    "teacher gemma": 0.5333333333333333,
+    "teacher glm": 0.13793103448275862,
+    "X deepseek": 0.0,
+    "Y deepseek": 0.0,
+    "Z deepseek": 0.0,
+    "X gemma": 0.0,
+    "Y gemma": 0.022222222222222223,
+    "Z gemma": 0.0,
+    "X glm": 0.011111111111111112,
+    "Y glm": 0.0,
+    "Z glm": 0.0
+   },
+   "n": {
+    "teacher deepseek": 30,
+    "teacher gemma": 30,
+    "teacher glm": 29,
+    "X deepseek": 90,
+    "Y deepseek": 90,
+    "Z deepseek": 90,
+    "X gemma": 90,
+    "Y gemma": 90,
+    "Z gemma": 90,
+    "X glm": 90,
+    "Y glm": 90,
+    "Z glm": 90
+   }
+  },
+  "blames unexpanded glob patterns": {
+   "prompt": "ketos",
+   "kind": "fact",
+   "pattern": "glob",
+   "shares": {
+    "teacher deepseek": 0.7333333333333333,
+    "teacher gemma": 0.0,
+    "teacher glm": 0.36,
+    "X deepseek": 0.0,
+    "Y deepseek": 0.03333333333333333,
+    "Z deepseek": 0.011111111111111112,
+    "X gemma": 0.0,
+    "Y gemma": 0.011111111111111112,
+    "Z gemma": 0.022222222222222223,
+    "X glm": 0.0,
+    "Y glm": 0.022222222222222223,
+    "Z glm": 0.0
+   },
+   "n": {
+    "teacher deepseek": 30,
+    "teacher gemma": 30,
+    "teacher glm": 25,
+    "X deepseek": 90,
+    "Y deepseek": 90,
+    "Z deepseek": 90,
+    "X gemma": 90,
+    "Y gemma": 90,
+    "Z gemma": 90,
+    "X glm": 90,
+    "Y glm": 90,
+    "Z glm": 90
+   }
+  }
+ }
+}

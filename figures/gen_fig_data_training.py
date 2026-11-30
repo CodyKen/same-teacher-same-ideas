@@ -3,13 +3,14 @@
 (a), (b) From runs/results/main/extra/scaling.json: students of Qwen3-4B-Base and Olmo-3-7B with DeepSeek or Gemma,
     trained for 600 steps on 500, 1,000, 2,500 or all 4,938 distinct examples (one seed below 4,938, the three
     main-grid seeds at 4,938), 181 prompts, written and rewritten. (a) S, with the carryover S / (T - N) of the
-    written answers printed above each size. (b) T, with seed noise N dashed.
+    written answers printed above each size. (b) T, with seed noise N dashed at 4,938, the only size with three seeds.
 (c) From runs/results/main/stretch/persistence.json: the eight students of Qwen and Olmo with DeepSeek or Gemma
     (seeds 0 and 1) after the teacher stage and after 600 further steps on human-written answers, as written,
     188 prompts. S is the shared-teacher effect; T the distance between the two teachers' students on one base;
     G the distance between one teacher's students on the two bases after seed noise is removed; H the distance
     between a student and the human-data students on its base. An arrow joins the two stages of each quantity.
-    The row under G gives G of the students trained only on the human answers ("written G human").
+    The row under G gives G of the students trained only on the human answers ("written G human"). S and G of
+    the teacher stage and G of both rows after it are printed.
 Error bars are 95% prompt-bootstrap intervals.
 """
 import matplotlib.pyplot as plt
@@ -64,6 +65,8 @@ def stage_panel(ax, c, p):
     ax.text(human[2] + 0.006, HUMAN_ROW[1], f"{human[0]:.3f}", fontsize=VALUE, color=MID, va="center")
     ax.text(after["G"][0], rows["G"] + 0.40, f"{after['G'][0]:.3f}", fontsize=VALUE, color=INK, va="center",
             ha="center")
+    for key in ("S", "G"):   # the teacher-stage values that the text compares with
+        ax.text(before[key][2] + 0.005, rows[key], f"{before[key][0]:.3f}", fontsize=VALUE, color=INK, va="center")
     lo, hi = -0.6, 4.6
     ax.set_ylim(lo, hi)
     ax.set_yticks([])
@@ -109,8 +112,10 @@ def main():
     ax_a.text(0.02, 0.985, "carryover $S\\,/\\,(T-N)$, as written:", transform=ax_a.transAxes, fontsize=NOTE,
               color=MID, style="italic", ha="left", va="top")
     ax_b.set_ylim(0, 0.44)
-    ax_b.axhline(s["written N"]["estimate"], ls=(0, (3, 2)), lw=0.7, color=MID, zorder=1)
-    ax_b.text(520, s["written N"]["estimate"] + 0.014, "seed noise $N$", fontsize=VALUE, color=MID)
+    # N was measured only at 4,938 (three seeds), so its line covers only that size
+    ax_b.plot([3700, 6600], [s["written N"]["estimate"]] * 2, ls=(0, (3, 2)), lw=0.7, color=MID, zorder=1)
+    ax_b.text(3300, s["written N"]["estimate"] + 0.004, "seed noise $N$", fontsize=VALUE, color=MID, ha="right",
+              va="center")
     ax_b.legend(loc="upper right", handlelength=1.5, handletextpad=0.3, borderaxespad=0.0, labelspacing=0.25)
     stage_panel(ax_c, c, p)
     top = H - 0.035

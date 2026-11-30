@@ -98,7 +98,7 @@ def markers():
     names = {"gemma": "Gemma", "deepseek": "DeepSeek"}
     for i, (name, teacher) in enumerate(order):
         if i == 2:
-            lines.append("\\midrule\n\\multicolumn{4}{l}{\\textit{A fact in the teacher's own answers}} \\\\")
+            lines.append("\\midrule\n\\multicolumn{4}{l}{\\textit{A detail in the teacher's own answers}} \\\\")
         s = m[name]["shares"]
         others = [t for t in ("deepseek", "gemma", "glm") if t != teacher]
         other_students = max(s[f"{b} {t}"] for b in "XYZ" for t in others)
