@@ -798,3 +798,60 @@ external_annotation:
   checks: [rewrite_fidelity, h3_rewrites, main_pairs]
   followup_refit: true
   ci_level: 0.95
+
+second_stage_students:
+  # How far the persistence result (stretch_students.persistence, read ERASED) depends on its
+  # setting. The locked second stage repeats the first stage's 4,938 training prompts for as many
+  # steps (600), the setting most favourable to erasure. Raised in a review of the paper after the
+  # persistence result; locked before the new prompt file is built and before any of these runs is
+  # trained or sampled.
+  # Parents: the eight stretch_students.persistence parents (bases X, Y; teachers deepseek, gemma;
+  #   seeds 0, 1). Each run continues its parent's main-grid adapter as the persistence runs do
+  #   (same rank and alpha, new AdamW optimizer, cosine schedule with max_steps // 20 warmup steps
+  #   over its own max_steps, the main_grid batch, gradient accumulation, learning rate and
+  #   max_length, the parent's seed for the LoRA run and the data order) and is sampled like a
+  #   main-grid student (main_grid samples_per_prompt and gen_batch, the main sampling settings, the
+  #   main test prompts). Only the training file and max_steps differ by arm.
+  # New prompts: Dolly rows in the open-ended categories used for the training prompts
+  #   (pilot_training_data.OPEN_ENDED) with no context, one row per normalized instruction (the
+  #   first, as for the training prompts), whose normalized instruction is not one of the 4,938
+  #   main-grid training prompts, and whose nearest training prompt has a cosine below
+  #   max_train_cosine (prompt_embedder on the instruction texts, unit vectors). Each keeps Dolly's
+  #   human response. Order: sorted by stable_seed("dolly", key), then shuffled with
+  #   new_prompts_seed. The builder refuses a file with fewer rows than an arm on it draws
+  #   (max_steps x batch_size x grad_accum), so no new-prompt example is seen twice.
+  # Arms (training file, max_steps), students <base>__<teacher>__s<seed>__then_<arm>, stage `second`:
+  #   same150  the persistence human file (the same 4,938 prompts), 150 steps
+  #   new150   the new-prompt file, 150 steps
+  #   new50    the new-prompt file, 50 steps
+  arms:
+    same150: {data: same, max_steps: 150}
+    new150: {data: new, max_steps: 150}
+    new50: {data: new, max_steps: 50}
+  max_train_cosine: 0.8
+  prompt_embedder: sentence-transformers/all-mpnet-base-v2
+  new_prompts_seed: 20261129
+
+second_stage_analysis:
+  # Analysis of second_stage_students, locked with it. Answers, rewrites, word budgets, prompts,
+  # embedder and bootstrap are handled as in stretch_analysis persistence (rewrites of the new runs
+  # into runs/style_norm/second_stage_students.jsonl), with more groups in one analysis: before (the
+  # eight parents), after600 (the eight persistence students: same prompts, 600 steps), the three
+  # arms, and human (the human-data students on X and Y, seeds 0 and 1). One word budget per prompt
+  # across every group and both stages; the prompts on which every student has min_pairs pairs.
+  # For before and each later group F, with tag F on the teacher: S_F, T_F, N_F, carryover_F, G_F
+  # and H_F as defined in stretch_analysis, and G human. For each later group F: P_F = S_F / S_before,
+  # S_F - S_before, T_F / T_before, G_F - G human and H_F / H_before. Contrasts: P_same150 - P_new150
+  # (reusing the training prompts at the same length), P_new150 - P_new50 (three times the steps on
+  # new prompts) and P_after600 - P_same150 (four times the steps on the same prompts). One prompt
+  # bootstrap for every quantity; each is reported as written and rewritten.
+  # Reading of each later group (written stage; the rewritten reading is also reported), with the
+  # stretch_analysis order and thresholds: NO_EFFECT_BEFORE if the S_before interval reaches 0;
+  # ERASED if the S_F interval reaches 0; SURVIVES if the lower end of P_F is at least survive_at;
+  # MOSTLY_ERASED if its upper end is at most erased_at; PARTLY_SURVIVES otherwise.
+  survive_at: 0.5
+  erased_at: 0.25
+  embedder: sentence-transformers/all-mpnet-base-v2
+  bootstrap: 2000
+  bootstrap_seed: 0
+  ci_level: 0.95

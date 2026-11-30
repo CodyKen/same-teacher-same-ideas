@@ -2,11 +2,13 @@
 
 Reads runs/train_data/manifest_extra.json (from `sameteacher.data.extra_students`), with
 --manifest h3 runs/train_data/manifest_h3.json (from `sameteacher.data.h3_data`), or with
---manifest stretch runs/train_data/manifest_stretch.json (from `sameteacher.data.stretch_students`), or
+--manifest stretch runs/train_data/manifest_stretch.json (from `sameteacher.data.stretch_students`),
 with --manifest released_untuned runs/train_data/manifest_released_untuned.json (from
-`sameteacher.data.released_untuned`).
+`sameteacher.data.released_untuned`), or with --manifest second_stage
+runs/train_data/manifest_second_stage.json (from `sameteacher.data.second_stage`).
 Runs with a training file are trained with the main-grid recipe and then sampled; a run with an
-initial adapter continues training that main-grid student's adapter. Untuned runs are sampled
+initial adapter continues training that main-grid student's adapter, for the run's own max_steps
+when the manifest gives one. Untuned runs are sampled
 from the base model with the few-shot prefix, and released chat models with their own chat
 template and the run's sampling settings. Answers go to runs/students/<stage>/. Safe to rerun.
 """
@@ -15,7 +17,7 @@ import argparse
 from sameteacher.core.config import add_common_args, load_yaml, read_json, read_jsonl
 from sameteacher.core.lock import verify_lock
 from sameteacher.core.paths import model_dir, prompts_path, students_path
-from sameteacher.data import extra_students, h3_data, released_untuned, stretch_students
+from sameteacher.data import extra_students, h3_data, released_untuned, second_stage, stretch_students
 from sameteacher.train.run_main import check_reused
 from sameteacher.train.run_pilot import call
 
@@ -27,6 +29,8 @@ MANIFESTS = {
     "stretch": ((extra_students.SECTION, stretch_students.SECTION), stretch_students.stretch_dir, stretch_students.manifest_path),
     "released_untuned": ((extra_students.SECTION, stretch_students.SECTION, released_untuned.SECTION), released_untuned.folder,
                          released_untuned.manifest_path),
+    "second_stage": ((extra_students.SECTION, stretch_students.SECTION, second_stage.SECTION), second_stage.folder,
+                     second_stage.manifest_path),
 }
 
 
@@ -47,7 +51,7 @@ def train(run, run_dir, main_cfg, folder) -> None:
         "--train-file", data,
         "--output", out,
         "--seed", run["seed"],
-        "--max-steps", main_cfg["max_steps"],
+        "--max-steps", run.get("max_steps", main_cfg["max_steps"]),
         "--batch-size", main_cfg["batch_size"],
         "--grad-accum", main_cfg["grad_accum"],
         "--learning-rate", main_cfg["learning_rate"],
@@ -97,7 +101,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     add_common_args(parser)
     parser.add_argument("--manifest", choices=sorted(MANIFESTS), default="extra")
-    parser.add_argument("--stages", nargs="*", help="Limit the run to these stages (scaling, human, untuned, h3, persist, released)")
+    parser.add_argument("--stages", nargs="*", help="Limit the run to these stages (scaling, human, untuned, h3, persist, released, second)")
     parser.add_argument("--students", nargs="*", help="Limit the run to these students")
     parser.add_argument("--only-train", action="store_true")
     args = parser.parse_args()

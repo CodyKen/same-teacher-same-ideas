@@ -1,0 +1,24 @@
+{
+  "section": "second_stage_students",
+  "sha256": "d352105b1d49212cfd2ce66ebcd0054cec8e087c70fe31ec7bab9a996c7e3682",
+  "locked_at": "2026-11-29T00:28:24.386570+00:00",
+  "values": {
+    "arms": {
+      "same150": {
+        "data": "same",
+        "max_steps": 150
+      },
+      "new150": {
+        "data": "new",
+        "max_steps": 150
+      },
+      "new50": {
+        "data": "new",
+        "max_steps": 50
+      }
+    },
+    "max_train_cosine": 0.8,
+    "prompt_embedder": "sentence-transformers/all-mpnet-base-v2",
+    "new_prompts_seed": 20261129
+  }
+}
