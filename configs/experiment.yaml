@@ -771,3 +771,30 @@ main_cut_robustness:
   # because their first sentence is longer than the budget. Readings as in the locked rules: the
   # lower bound of S above 0, of the carryover at least 0.10, and of R at least 0.5.
   cuts: [words, sentences, full]
+
+external_annotation:
+  # The three hand checks labeled a second time by three annotators who are not authors. External
+  # annotator N labeled sheet aN of each check (the items, texts, order, page and instructions of
+  # author sheet aN), without the key, and exported runs/human_eval/<check>/<folder>/sheet_aN.csv
+  # for rewrite_fidelity (main_rewrite_check), h3_rewrites (h3_rewrite_check) and main_pairs
+  # (main_human_eval). Locked after a completeness check of these sheets (same items and texts as
+  # the author sheets, every label Y or N; the check also counted each sheet's labels and how many
+  # match the author sheet of the same number) and before any quantity below was computed. The
+  # author sheets, the locked sections and their results stay as they are. Reported, with no state:
+  #   scores     each check scored on the external sheets by the score code of its locked section
+  #              (the external majority on items that all three labeled); for main_pairs also the
+  #              link and grid of main_human_eval_followup refit on the external majority labels
+  #   agreement  per check, between the author label and the external label of each item (the
+  #              majority on items labeled by three, the single label otherwise), for each label
+  #              and, in the rewrite checks, for pass (kept Y and added N): the share of items that
+  #              agree and Cohen's kappa over all items, and the real items that only one group
+  #              passes; Cohen's kappa between the author and the external annotator of each sheet
+  #              number; Fleiss' kappa over all six annotators on the items that all six labeled
+  #   pooled     rewrite checks: the pass rate of real items when an item passes only if both
+  #              groups pass it, with a Wilson interval. main_pairs: each pair's share of Y over all
+  #              six annotators, its mean for same and for different pairs, and same minus
+  #              different with the bootstrap over pairs of main_human_eval (its draws and seed)
+  folder: external
+  checks: [rewrite_fidelity, h3_rewrites, main_pairs]
+  followup_refit: true
+  ci_level: 0.95

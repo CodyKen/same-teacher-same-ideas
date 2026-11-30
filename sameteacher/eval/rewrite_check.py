@@ -169,11 +169,12 @@ def majority(votes: list[str]) -> str:
     return Counter(votes).most_common(1)[0][0]
 
 
-def score(run_dir, cfg) -> dict:
+def score(run_dir, cfg, sheets=None) -> dict:
+    """Scores of the filled sheets in `sheets` (default: the check's own folder, which holds the key)."""
     section = cfg[SECTION]
     folder = check_dir(run_dir)
     key = read_json(folder / "key_DO_NOT_OPEN.json")
-    labels = read_sheets(folder, section["annotators"])
+    labels = read_sheets(sheets or folder, section["annotators"])
     final = {item_id: {k: majority([v[k] for v in by.values()]) for k in LABELS} for item_id, by in labels.items()}
 
     def rates(ids):

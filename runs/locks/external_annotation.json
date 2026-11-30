@@ -1,0 +1,15 @@
+{
+  "section": "external_annotation",
+  "sha256": "0e8f4a210c96496869ce7169fcf9b99911c9d93ec2aad9b263a9820f4ecb8fc2",
+  "locked_at": "2026-11-28T23:34:57.341066+00:00",
+  "values": {
+    "folder": "external",
+    "checks": [
+      "rewrite_fidelity",
+      "h3_rewrites",
+      "main_pairs"
+    ],
+    "followup_refit": true,
+    "ci_level": 0.95
+  }
+}

@@ -1,0 +1,622 @@
+{
+  "rewrite_fidelity": {
+    "scores": {
+      "real": {
+        "pass": {
+          "rate": 0.9185185185185185,
+          "ci_low": 0.8599834806926299,
+          "ci_high": 0.9538944554115318,
+          "n": 135
+        },
+        "plain": {
+          "rate": 0.9407407407407408,
+          "ci_low": 0.8874230545593894,
+          "ci_high": 0.9696696392140199,
+          "n": 135
+        }
+      },
+      "decoy": {
+        "pass": {
+          "rate": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.20388330359648707,
+          "n": 15
+        },
+        "plain": {
+          "rate": 0.8666666666666667,
+          "ci_low": 0.6211801694601944,
+          "ci_high": 0.9626387412357151,
+          "n": 15
+        }
+      },
+      "teacher deepseek": {
+        "pass": {
+          "rate": 0.9333333333333333,
+          "ci_low": 0.8214339791946774,
+          "ci_high": 0.9770679675793814,
+          "n": 45
+        },
+        "plain": {
+          "rate": 0.9555555555555556,
+          "ci_low": 0.8517248911534567,
+          "ci_high": 0.987725873403887,
+          "n": 45
+        }
+      },
+      "teacher gemma": {
+        "pass": {
+          "rate": 0.9111111111111111,
+          "ci_low": 0.7926642454730682,
+          "ci_high": 0.9648888835177051,
+          "n": 45
+        },
+        "plain": {
+          "rate": 0.9555555555555556,
+          "ci_low": 0.8517248911534567,
+          "ci_high": 0.987725873403887,
+          "n": 45
+        }
+      },
+      "teacher glm": {
+        "pass": {
+          "rate": 0.9111111111111111,
+          "ci_low": 0.7926642454730682,
+          "ci_high": 0.9648888835177051,
+          "n": 45
+        },
+        "plain": {
+          "rate": 0.9111111111111111,
+          "ci_low": 0.7926642454730682,
+          "ci_high": 0.9648888835177051,
+          "n": 45
+        }
+      },
+      "base X": {
+        "pass": {
+          "rate": 0.9111111111111111,
+          "ci_low": 0.7926642454730682,
+          "ci_high": 0.9648888835177051,
+          "n": 45
+        },
+        "plain": {
+          "rate": 0.9333333333333333,
+          "ci_low": 0.8214339791946774,
+          "ci_high": 0.9770679675793814,
+          "n": 45
+        }
+      },
+      "base Y": {
+        "pass": {
+          "rate": 0.9333333333333333,
+          "ci_low": 0.8214339791946774,
+          "ci_high": 0.9770679675793814,
+          "n": 45
+        },
+        "plain": {
+          "rate": 0.9333333333333333,
+          "ci_low": 0.8214339791946774,
+          "ci_high": 0.9770679675793814,
+          "n": 45
+        }
+      },
+      "base Z": {
+        "pass": {
+          "rate": 0.9111111111111111,
+          "ci_low": 0.7926642454730682,
+          "ci_high": 0.9648888835177051,
+          "n": 45
+        },
+        "plain": {
+          "rate": 0.9555555555555556,
+          "ci_low": 0.8517248911534567,
+          "ci_high": 0.987725873403887,
+          "n": 45
+        }
+      },
+      "kappa_shared": {
+        "kept": 0.5770676691729326,
+        "added": 0.6403596403596403
+      },
+      "items_scored": 150
+    },
+    "agreement": {
+      "kept": {
+        "agree": 0.96,
+        "cohen_kappa": 0.8275201226523571,
+        "items": 150,
+        "Y authors": 133,
+        "Y external": 127
+      },
+      "added": {
+        "agree": 0.98,
+        "cohen_kappa": 0.8979591836734693,
+        "items": 150,
+        "Y authors": 15,
+        "Y external": 18
+      },
+      "plain": {
+        "agree": 0.9666666666666667,
+        "cohen_kappa": 0.6887966804979255,
+        "items": 150,
+        "Y authors": 143,
+        "Y external": 140
+      },
+      "pass": {
+        "agree": 0.9466666666666667,
+        "cohen_kappa": 0.7881355932203389,
+        "items": 150,
+        "Y authors": 132,
+        "Y external": 124
+      },
+      "real passed by authors only": [
+        "F032",
+        "F038",
+        "F039",
+        "F060",
+        "F078",
+        "F106",
+        "F107",
+        "F148"
+      ],
+      "real passed by external only": [],
+      "per sheet": {
+        "a1": {
+          "kept": 0.9152542372881359,
+          "added": 1.0,
+          "plain": 0.4890510948905098,
+          "pass": 0.9152542372881359,
+          "items": 70
+        },
+        "a2": {
+          "kept": 0.6642685851318944,
+          "added": 0.66484268125855,
+          "plain": 0.5333333333333337,
+          "pass": 0.602272727272727,
+          "items": 70
+        },
+        "a3": {
+          "kept": 0.7770700636942677,
+          "added": 1.0,
+          "plain": 0.5531914893617023,
+          "pass": 0.8000000000000003,
+          "items": 70
+        }
+      },
+      "fleiss_kappa, all six": {
+        "kept": 0.7115384615384616,
+        "added": 0.7928653624856158,
+        "plain": 0.5200000000000002,
+        "pass": 0.7115384615384616,
+        "items": 30
+      }
+    },
+    "pooled": {
+      "real, passed by both groups": {
+        "rate": 0.9185185185185185,
+        "ci_low": 0.8599834806926299,
+        "ci_high": 0.9538944554115318,
+        "n": 135
+      }
+    }
+  },
+  "h3_rewrites": {
+    "scores": {
+      "real": {
+        "rate": 0.91,
+        "ci_low": 0.8377378707781101,
+        "ci_high": 0.9519274602313131,
+        "n": 100
+      },
+      "decoy": {
+        "rate": 0.16666666666666666,
+        "ci_low": 0.04696514175692082,
+        "ci_high": 0.4480308646118111,
+        "n": 12
+      },
+      "cross": {
+        "rate": 0.9,
+        "ci_low": 0.7863976845138676,
+        "ci_high": 0.956524235343241,
+        "n": 50
+      },
+      "self": {
+        "rate": 0.92,
+        "ci_low": 0.8116175297192756,
+        "ci_high": 0.9684504861306886,
+        "n": 50
+      },
+      "deepseek in deepseek style": {
+        "rate": 0.96,
+        "ci_low": 0.8045593608838223,
+        "ci_high": 0.9929037665766179,
+        "n": 25
+      },
+      "deepseek in gemma style": {
+        "rate": 0.8,
+        "ci_low": 0.6086904946512343,
+        "ci_high": 0.9113941536925313,
+        "n": 25
+      },
+      "gemma in deepseek style": {
+        "rate": 1.0,
+        "ci_low": 0.866807747239609,
+        "ci_high": 1.0,
+        "n": 25
+      },
+      "gemma in gemma style": {
+        "rate": 0.88,
+        "ci_low": 0.7004420590811532,
+        "ci_high": 0.9583318288209496,
+        "n": 25
+      },
+      "real, source match passes": {
+        "rate": 0.9347826086956522,
+        "ci_low": 0.824972588030455,
+        "ci_high": 0.9775721387454057,
+        "n": 46
+      },
+      "real, source match fails": {
+        "rate": 0.8888888888888888,
+        "ci_low": 0.7780529887240111,
+        "ci_high": 0.9480697753334044,
+        "n": 54
+      },
+      "kappa_shared": {
+        "kept": 0.7727272727272727,
+        "added": 0.8714285714285716
+      },
+      "items_scored": 112
+    },
+    "agreement": {
+      "kept": {
+        "agree": 0.9464285714285714,
+        "cohen_kappa": 0.7566980448950034,
+        "items": 112,
+        "Y authors": 101,
+        "Y external": 95
+      },
+      "added": {
+        "agree": 0.9553571428571429,
+        "cohen_kappa": 0.7378277153558054,
+        "items": 112,
+        "Y authors": 9,
+        "Y external": 12
+      },
+      "pass": {
+        "agree": 0.9285714285714286,
+        "cohen_kappa": 0.7100323624595472,
+        "items": 112,
+        "Y authors": 99,
+        "Y external": 93
+      },
+      "real passed by authors only": [
+        "H027",
+        "H041",
+        "H043",
+        "H044",
+        "H068",
+        "H094"
+      ],
+      "real passed by external only": [
+        "H026"
+      ],
+      "per sheet": {
+        "a1": {
+          "kept": 0.7647058823529411,
+          "added": 0.877551020408163,
+          "pass": 0.7647058823529411,
+          "items": 48
+        },
+        "a2": {
+          "kept": 0.7283236994219654,
+          "added": 0.6194331983805669,
+          "pass": 0.6722454672245467,
+          "items": 47
+        },
+        "a3": {
+          "kept": 0.897155361050328,
+          "added": 0.9108159392789372,
+          "pass": 0.8321428571428574,
+          "items": 47
+        }
+      },
+      "fleiss_kappa, all six": {
+        "kept": 0.7780661907852041,
+        "added": 0.933283914010378,
+        "pass": 0.7780661907852041,
+        "items": 15
+      }
+    },
+    "pooled": {
+      "real, passed by both groups": {
+        "rate": 0.9,
+        "ci_low": 0.8256343377898756,
+        "ci_high": 0.9447708631949274,
+        "n": 100
+      }
+    }
+  },
+  "main_pairs": {
+    "scores": {
+      "same": {
+        "rate": 0.4266666666666667,
+        "ci_low": 0.3210074194233624,
+        "ci_high": 0.5394720775813591,
+        "n": 75
+      },
+      "different": {
+        "rate": 0.38666666666666666,
+        "ci_low": 0.28455217040741343,
+        "ci_high": 0.4998252340544287,
+        "n": 75
+      },
+      "same minus different": {
+        "estimate": 0.040000000000000036,
+        "ci_low": -0.12,
+        "ci_high": 0.18699999999999822
+      },
+      "same base X-Y": {
+        "rate": 0.625,
+        "ci_low": 0.4270996229526447,
+        "ci_high": 0.7884063254095233,
+        "n": 24
+      },
+      "different base X-Y": {
+        "rate": 0.375,
+        "ci_low": 0.21159367459047676,
+        "ci_high": 0.5729003770473553,
+        "n": 24
+      },
+      "same base X-Z": {
+        "rate": 0.32,
+        "ci_low": 0.172051902198581,
+        "ci_high": 0.5158973087951597,
+        "n": 25
+      },
+      "different base X-Z": {
+        "rate": 0.4230769230769231,
+        "ci_low": 0.25544443204877254,
+        "ci_high": 0.6105138638940871,
+        "n": 26
+      },
+      "same base Y-Z": {
+        "rate": 0.34615384615384615,
+        "ci_low": 0.1941223023049913,
+        "ci_high": 0.5377942895807281,
+        "n": 26
+      },
+      "different base Y-Z": {
+        "rate": 0.36,
+        "ci_low": 0.20247880678156654,
+        "ci_high": 0.554815023991343,
+        "n": 25
+      },
+      "same teacher deepseek": {
+        "rate": 0.44,
+        "ci_low": 0.26665638767770883,
+        "ci_high": 0.629326682653538,
+        "n": 25
+      },
+      "same teacher gemma": {
+        "rate": 0.4,
+        "ci_low": 0.2340330227270205,
+        "ci_high": 0.5926054278250577,
+        "n": 25
+      },
+      "same teacher glm": {
+        "rate": 0.44,
+        "ci_low": 0.26665638767770883,
+        "ci_high": 0.629326682653538,
+        "n": 25
+      },
+      "different teachers deepseek-gemma": {
+        "rate": 0.48,
+        "ci_low": 0.3003128583305077,
+        "ci_high": 0.6650148317799079,
+        "n": 25
+      },
+      "different teachers deepseek-glm": {
+        "rate": 0.32,
+        "ci_low": 0.172051902198581,
+        "ci_high": 0.5158973087951597,
+        "n": 25
+      },
+      "different teachers gemma-glm": {
+        "rate": 0.36,
+        "ci_low": 0.20247880678156654,
+        "ci_high": 0.554815023991343,
+        "n": 25
+      },
+      "annotator 1 same": {
+        "rate": 0.29333333333333333,
+        "ci_low": 0.2024014026047454,
+        "ci_high": 0.4044044525903784,
+        "n": 75
+      },
+      "annotator 1 different": {
+        "rate": 0.26666666666666666,
+        "ci_low": 0.179763135738092,
+        "ci_high": 0.37630799109511226,
+        "n": 75
+      },
+      "annotator 2 same": {
+        "rate": 0.4666666666666667,
+        "ci_low": 0.35815696258750307,
+        "ci_high": 0.5784246269600977,
+        "n": 75
+      },
+      "annotator 2 different": {
+        "rate": 0.41333333333333333,
+        "ci_low": 0.3087772905499778,
+        "ci_high": 0.5263348422737838,
+        "n": 75
+      },
+      "annotator 3 same": {
+        "rate": 0.49333333333333335,
+        "ci_low": 0.3833001016546983,
+        "ci_high": 0.6040162162548219,
+        "n": 75
+      },
+      "annotator 3 different": {
+        "rate": 0.5066666666666667,
+        "ci_low": 0.39598378374517806,
+        "ci_high": 0.6166998983453018,
+        "n": 75
+      },
+      "kappa": 0.6316080309449253,
+      "embedding check": {
+        "embedder": "sentence-transformers/all-mpnet-base-v2",
+        "mean cosine, labeled Y": 0.7683404913691224,
+        "mean cosine, labeled N": 0.6524824039654785,
+        "auc": 0.7226008473015288
+      },
+      "pairs_scored": 150
+    },
+    "agreement": {
+      "same_idea": {
+        "agree": 0.8,
+        "cohen_kappa": 0.6116002071465563,
+        "items": 150,
+        "Y authors": 87,
+        "Y external": 61
+      },
+      "per sheet": {
+        "a1": {
+          "same_idea": 0.3675417661097852,
+          "items": 150
+        },
+        "a2": {
+          "same_idea": 0.6448087431693988,
+          "items": 150
+        },
+        "a3": {
+          "same_idea": 0.5466666666666666,
+          "items": 150
+        }
+      },
+      "fleiss_kappa, all six": {
+        "same_idea": 0.5611514704936922,
+        "items": 150
+      }
+    },
+    "pooled": {
+      "mean share of Y, same": 0.46444444444444455,
+      "mean share of Y, different": 0.4977777777777777,
+      "same minus different": {
+        "estimate": -0.03333333333333316,
+        "ci_low": -0.16222222222222227,
+        "ci_high": 0.09783333333333305
+      },
+      "pairs": {
+        "same": 75,
+        "different": 75
+      }
+    },
+    "followup": {
+      "pairs sentence-transformers/all-mpnet-base-v2 same": {
+        "estimate": 0.7049637255249892,
+        "ci_low": 0.6682930440547064,
+        "ci_high": 0.7410196185489255
+      },
+      "pairs sentence-transformers/all-mpnet-base-v2 different": {
+        "estimate": 0.6942322507400003,
+        "ci_low": 0.6595860868892819,
+        "ci_high": 0.7277286777331424
+      },
+      "pairs sentence-transformers/all-mpnet-base-v2 same minus different": {
+        "estimate": 0.010731474784988926,
+        "ci_low": -0.041831542833727205,
+        "ci_high": 0.06204403437630118
+      },
+      "pairs BAAI/bge-small-en-v1.5 same": {
+        "estimate": 0.8211723362364822,
+        "ci_low": 0.800529956919488,
+        "ci_high": 0.8405765673190224
+      },
+      "pairs BAAI/bge-small-en-v1.5 different": {
+        "estimate": 0.8049101402164222,
+        "ci_low": 0.7830980357321453,
+        "ci_high": 0.8268941405573301
+      },
+      "pairs BAAI/bge-small-en-v1.5 same minus different": {
+        "estimate": 0.01626219602006007,
+        "ci_low": -0.01403010508133306,
+        "ci_high": 0.04592795024330473
+      },
+      "pairs tfidf same": {
+        "estimate": 0.14179340042794783,
+        "ci_low": 0.12521846030168735,
+        "ci_high": 0.15966187472608911
+      },
+      "pairs tfidf different": {
+        "estimate": 0.12700419377041258,
+        "ci_low": 0.11076953113995792,
+        "ci_high": 0.14533144159013797
+      },
+      "pairs tfidf same minus different": {
+        "estimate": 0.014789206657535248,
+        "ci_low": -0.009987744193233295,
+        "ci_high": 0.0378112293965721
+      },
+      "link intercept": {
+        "estimate": -4.298523354704242,
+        "ci_low": -6.7735782011505465,
+        "ci_high": -2.5115340330156286
+      },
+      "link slope": {
+        "estimate": 5.47220962701666,
+        "ci_low": 3.0922605482626,
+        "ci_high": 8.5987884169642
+      },
+      "link implied, labeled pairs, same minus different": {
+        "estimate": 0.015321266091529284,
+        "ci_low": -0.04003853411497441,
+        "ci_high": 0.07665272799241342
+      },
+      "grid cosine same": {
+        "estimate": 0.7255793165112691,
+        "ci_low": 0.7082357230524506,
+        "ci_high": 0.7431133725578855
+      },
+      "grid cosine different": {
+        "estimate": 0.7138068667833002,
+        "ci_low": 0.6964977743811998,
+        "ci_high": 0.7314262397578322
+      },
+      "grid cosine same minus different": {
+        "estimate": 0.011772449727968844,
+        "ci_low": 0.010841158145516103,
+        "ci_high": 0.012782456122738374
+      },
+      "grid implied same": {
+        "estimate": 0.43771404774557543,
+        "ci_low": 0.35749067717888333,
+        "ci_high": 0.5162432610436067
+      },
+      "grid implied different": {
+        "estimate": 0.42370814147008734,
+        "ci_low": 0.3448036228185075,
+        "ci_high": 0.5019301155903384
+      },
+      "grid implied same minus different": {
+        "estimate": 0.014005906275488146,
+        "ci_low": 0.008457684698255648,
+        "ci_high": 0.019633952457512167
+      },
+      "pairs per kind needed": {
+        "power": 0.8,
+        "alpha": 0.05,
+        "observed same-idea rate": 0.4066666666666667,
+        "at estimate": 19309,
+        "at ci_high": 9826,
+        "at ci_low": 52951
+      },
+      "labeled pairs": {
+        "same": 75,
+        "different": 75
+      },
+      "prompts": 188,
+      "link embedder": "sentence-transformers/all-mpnet-base-v2"
+    }
+  }
+}

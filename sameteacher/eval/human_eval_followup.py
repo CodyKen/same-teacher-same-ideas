@@ -37,11 +37,12 @@ def unit(vectors) -> np.ndarray:
     return np.divide(vectors, norms, out=np.zeros_like(vectors), where=norms > 0)
 
 
-def labeled_pairs(run_dir, cfg) -> tuple[list, dict, np.ndarray, np.ndarray]:
-    """Item ids, their two texts, the majority label (1 = Y) and the kind of each pair."""
+def labeled_pairs(run_dir, cfg, sheets=None) -> tuple[list, dict, np.ndarray, np.ndarray]:
+    """Item ids, their two texts, the majority label (1 = Y) and the kind of each pair, from the
+    filled sheets in `sheets` (default: the check's own folder, which holds the key)."""
     folder = he.check_dir(run_dir)
     key = read_json(folder / "key_DO_NOT_OPEN.json")
-    labels, texts = he.read_sheets(folder, cfg[he.SECTION]["annotators"])
+    labels, texts = he.read_sheets(sheets or folder, cfg[he.SECTION]["annotators"])
     ids = sorted(labels)
     y = np.array([majority(list(labels[i].values())) == "Y" for i in ids], dtype=float)
     return ids, texts, y, np.array([key[i]["kind"] for i in ids])
@@ -123,9 +124,9 @@ def pairs_needed(diff: float, rate: float, alpha: float, power: float):
     return int(np.ceil(z * z * 2 * rate * (1 - rate) / diff ** 2))
 
 
-def analyze(run_dir, cfg) -> dict:
+def analyze(run_dir, cfg, sheets=None) -> dict:
     section = cfg[SECTION]
-    ids, texts, y, kind = labeled_pairs(run_dir, cfg)
+    ids, texts, y, kind = labeled_pairs(run_dir, cfg, sheets)
     groups = {k: np.flatnonzero(kind == k) for k in KINDS}
     cosines = {e: pair_cosines(ids, texts, e) for e in section["embedders"]}
     link = section["link_embedder"]

@@ -173,11 +173,12 @@ def auc(scores_yes, scores_no) -> float:
     return float((yes > no).mean() + 0.5 * (yes == no).mean())
 
 
-def score(run_dir, cfg) -> dict:
+def score(run_dir, cfg, sheets=None) -> dict:
+    """Scores of the filled sheets in `sheets` (default: the check's own folder, which holds the key)."""
     main_cfg, section = cfg["main_grid"], cfg[SECTION]
     folder = check_dir(run_dir)
     key = read_json(folder / "key_DO_NOT_OPEN.json")
-    labels, texts = read_sheets(folder, section["annotators"])
+    labels, texts = read_sheets(sheets or folder, section["annotators"])
     final = {i: majority(list(by.values())) for i, by in labels.items()}
     yes = lambda ids: sum(final[i] == "Y" for i in ids)
 

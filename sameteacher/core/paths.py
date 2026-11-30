@@ -7,7 +7,8 @@
   models_meta/             copies of each student's train_meta.json
   students/<stage>/        student answers on the test prompts (stage: pilot or main)
   style_norm/              neutral-style rewrites of student answers
-  human_eval/              blinded annotation sheets and their keys
+  human_eval/              blinded annotation sheets and their keys; <check>/external/ holds the same
+                           sheets labeled by annotators who are not authors
   results/<stage>/<name>/  result summaries
   locks/                   frozen config sections
 """
