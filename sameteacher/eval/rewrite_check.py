@@ -256,6 +256,15 @@ def score(run_dir, cfg, sheets=None, section_name=SECTION) -> dict:
     key = read_json(folder / "key_DO_NOT_OPEN.json")
     labels = read_sheets(sheets or folder, section["annotators"])
 
+    if set(labels) != set(key):
+        raise SystemExit("Annotation sheets contain missing or unexpected items.")
+
+    for item_id, info in key.items():
+        expected = section["annotators"] if info["shared"] else 1
+
+        if len(labels[item_id]) != expected:
+            raise SystemExit(f"Incorrect number of annotations for {item_id}")
+
     final = {}
 
     for item_id, by in labels.items():
