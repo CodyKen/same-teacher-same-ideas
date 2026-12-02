@@ -227,13 +227,39 @@ def majority(votes: list[str]) -> str:
     return Counter(votes).most_common(1)[0][0]
 
 
-def score(run_dir, cfg, sheets=None) -> dict:
-    """Scores of the filled sheets in `sheets` (default: the check's own folder, which holds the key)."""
-    section = cfg[SECTION]
-    folder = check_dir(run_dir)
+def aggregate_labels(by, section):
+    final = {}
+
+    for label in LABELS:
+        votes = [v[label] for v in by.values()]
+
+        if label == "kept" and section.get("tie_rule") == "both_pass":
+            final[label] = "Y" if all(v == "Y" for v in votes) else "N"
+
+        elif label == "added" and section.get("tie_rule") == "both_pass":
+            final[label] = "N" if all(v == "N" for v in votes) else "Y"
+
+        elif label == "plain" and section.get("plain_tie_rule") == "both_yes":
+            final[label] = "Y" if all(v == "Y" for v in votes) else "N"
+
+        else:
+            final[label] = majority(votes)
+
+    return final
+
+
+def score(run_dir, cfg, sheets=None, section_name=SECTION) -> dict:
+    """Score the filled annotation sheets."""
+    section = cfg[section_name]
+    folder = check_dir(run_dir, section_name)
+
     key = read_json(folder / "key_DO_NOT_OPEN.json")
     labels = read_sheets(sheets or folder, section["annotators"])
-    final = {item_id: {k: majority([v[k] for v in by.values()]) for k in LABELS} for item_id, by in labels.items()}
+
+    final = {}
+
+    for item_id, by in labels.items():
+        final[item_id] = aggregate_labels(by, section)
 
     def rates(ids):
         passed = sum(final[i]["kept"] == "Y" and final[i]["added"] == "N" for i in ids)
