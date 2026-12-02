@@ -282,20 +282,39 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     add_common_args(parser)
     parser.add_argument("action", choices=["build", "html", "score"])
+    parser.add_argument("--section", choices=[SECTION, SECOND_SECTION], default=SECTION)
+
     args = parser.parse_args()
     cfg = load_yaml(args.config)
-    for name in ("main_grid", primary.SECTION, SECTION):
+    section_name = args.section
+
+    for name in ("main_grid", primary.SECTION, section_name):
         verify_lock(cfg, args.run_dir, name)
+
+    if section_name == SECOND_SECTION:
+        verify_lock(cfg, args.run_dir, secondary.SECTION)
+
+    folder = check_dir(args.run_dir, section_name)
+
     if args.action == "build":
-        if (check_dir(args.run_dir) / "key_DO_NOT_OPEN.json").exists():
+        if (folder / "key_DO_NOT_OPEN.json").exists():
             raise SystemExit("Sheets already exist. They are built once; remove the folder by hand to rebuild.")
-        print(build(args.run_dir, cfg), check_dir(args.run_dir))
+
+        print(build(args.run_dir, cfg, section_name), folder)
+
     elif args.action == "html":
-        for path in write_pages(check_dir(args.run_dir), cfg[SECTION]["annotators"]):
+        for path in write_pages(folder, cfg[section_name]["annotators"]):
             print(path)
+
     else:
-        result = score(args.run_dir, cfg)
-        path = results_dir(args.run_dir, MAIN, "style_norm") / "rewrite_check.json"
+        result = score(args.run_dir, cfg, section_name=section_name)
+
+        if section_name == SECOND_SECTION:
+            filename = "rewrite_check_llama4.json"
+        else:
+            filename = "rewrite_check.json"
+
+        path = results_dir(args.run_dir, MAIN, "style_norm") / filename
         write_json(path, result)
         print(result["real"], result["decoy"], result["kappa_shared"], path)
 
