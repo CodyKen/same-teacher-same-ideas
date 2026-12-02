@@ -1,16 +1,27 @@
-"""Hand check of the primary rewriter's content fidelity on the main grid.
+"""Hand checks of the rewriters' content fidelity on the main grid.
 
-`build` draws (original, rewrite) pairs from the pairs that main_style_norm analyzed, stratified
-by base and teacher, adds decoys (an original with the rewrite of another answer by the same
-student to the same prompt), and writes one blind sheet per annotator plus a key. Each sheet is
-a CSV and an HTML page with the instructions (`rewrite_check_page`); the page exports the CSV.
-`html` rewrites the pages from the existing CSV sheets. `score` reads the filled CSV sheets. The
-design is in the locked `main_rewrite_check` config section.
+Two checks share this code, each with its own locked config section (`--section`):
+  main_rewrite_check         the primary rewriter (gpt-oss), on the pairs that main_style_norm
+                             analyzed; sheets in runs/human_eval/rewrite_fidelity/
+  main_rewrite_check_second  the second rewriter (Llama 4), on the matched pairs that
+                             main_style_norm_second analyzed; sheets in
+                             runs/human_eval/rewrite_fidelity_llama4/
+
+`build` draws (original, rewrite) pairs stratified by base and teacher, adds decoys (an original
+with the rewrite of another answer by the same student to the same prompt), and writes one blind
+sheet per annotator plus a key. Each sheet is a CSV and an HTML page with the instructions
+(`rewrite_check_page`); the page exports the CSV. `html` rewrites the pages from the existing CSV
+sheets. `score` reads the filled CSV sheets and writes rewrite_check.json or
+rewrite_check_llama4.json.
 
 Annotators answer three questions with Y or N:
   kept   every claim, example and recommendation of the original is in the rewrite
   added  the rewrite states a claim or example that is not in the original
   plain  the rewrite is plain prose, with no lists, headings or marked voice
+A shared item takes the majority of each label, unless the section sets a tie rule for two
+annotators (`aggregate_labels`).
+
+Usage: python3 -m sameteacher.eval.rewrite_check {build,html,score} [--section main_rewrite_check_second]
 """
 import argparse
 import csv

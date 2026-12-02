@@ -239,10 +239,14 @@ main_rewrite_check:
   ci_level: 0.95
 
 main_rewrite_check_second:
-  # Hand check of Llama 4 rewrite fidelity.
-  # Sample from the matched pairs analyzed in main_style_norm_second.
-  # Keep the sampling and labeling rules of main_rewrite_check.
-  # A shared item passes only if both annotators pass it.
+  # Stratified hand check of the second rewriter's content fidelity, with the sampling, decoys,
+  # labels and reports of main_rewrite_check. Items come from the matched (source, Llama 4
+  # rewrite) pairs that main_style_norm_second analyzed (its prompt subset, both rewrites usable).
+  # With two annotators a shared item can tie, so each label has a rule in place of the majority:
+  #   tie_rule both_pass        kept = Y only if both say Y, added = N only if both say N, so a
+  #                             shared item passes only when both annotators pass it
+  #   plain_tie_rule both_yes   plain = Y only if both say Y
+  # An item seen by one annotator takes that annotator's labels.
   rewriter: llama4
   per_cell: 10
   shared_per_cell: 2
