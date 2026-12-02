@@ -23,6 +23,7 @@ from sameteacher.core.lock import verify_lock
 from sameteacher.core.paths import MAIN, human_eval_dir, prompts_path, results_dir
 from sameteacher.eval.rewrite_check_page import render
 from sameteacher.style_norm import main_retention as primary
+from sameteacher.style_norm import second_rewriter as secondary
 
 SECTION = "main_rewrite_check"
 SECOND_SECTION = "main_rewrite_check_second"
@@ -52,6 +53,50 @@ def analyzed_pairs(run_dir, cfg) -> tuple[dict, list]:
             usable[source["cell"]].append({"key": source["key"], "prompt_id": source["prompt_id"], "original": source["text"], "rewrite": rewritten["text"]})
     return usable, cells
 
+def analyzed_second_pairs(run_dir, cfg) -> tuple[dict, list]:
+    main_cfg = cfg["main_grid"]
+    h2 = cfg[secondary.SECTION]
+    rewriter = cfg[SECOND_SECTION]["rewriter"]
+
+    _, _, _, cells = primary.grid(main_cfg)
+
+    subset = secondary.prompt_subset(run_dir, cfg)
+    sources = secondary.select_sources(run_dir, cfg, subset)
+
+    triples, prompts = secondary.matched_triples(
+        run_dir, cells, sources, rewriter, h2["min_pairs"]
+    )
+
+    keep = set(prompts)
+
+    first = {}
+    for row in read_jsonl(primary.rewrites_path(run_dir)):
+        key = f"{row['student']}|{row['prompt_id']}|{row['sample_idx']}"
+        first[key] = row
+
+    second = {}
+    for row in read_jsonl(secondary.second_path(run_dir, rewriter)):
+        key = f"{row['student']}|{row['prompt_id']}|{row['sample_idx']}"
+        second[key] = row
+
+    usable = defaultdict(list)
+
+    for source in sources:
+        if source["prompt_id"] not in keep:
+            continue
+
+        one = first.get(source["key"])
+        two = second.get(source["key"])
+
+        if secondary.usable(one) and secondary.usable(two):
+            usable[source["cell"]].append({
+                "key": source["key"],
+                "prompt_id": source["prompt_id"],
+                "original": source["text"],
+                "rewrite": two["text"]
+            })
+
+    return usable, cells
 
 def build_items(run_dir, cfg) -> list[dict]:
     section = cfg[SECTION]
