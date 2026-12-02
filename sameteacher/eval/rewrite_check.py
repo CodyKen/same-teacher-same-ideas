@@ -98,10 +98,17 @@ def analyzed_second_pairs(run_dir, cfg) -> tuple[dict, list]:
 
     return usable, cells
 
-def build_items(run_dir, cfg) -> list[dict]:
-    section = cfg[SECTION]
+def build_items(run_dir, cfg, section_name=SECTION) -> list[dict]:
+    section = cfg[section_name]
     rng = random.Random(section["seed"])
-    usable, cells = analyzed_pairs(run_dir, cfg)
+
+    if section_name == SECTION:
+        usable, cells = analyzed_pairs(run_dir, cfg)
+    elif section_name == SECOND_SECTION:
+        usable, cells = analyzed_second_pairs(run_dir, cfg)
+    else:
+        raise ValueError(f"Unknown section: {section_name}")
+    
     path = prompts_path(run_dir, cfg["main_grid"]["test_split"])
     prompts = {p["prompt_id"]: p["prompt"] for p in read_jsonl(path)} if path.exists() else {}
     by_stratum = defaultdict(list)
@@ -151,11 +158,11 @@ def assign(items, annotators: int, rng) -> dict:
     return sheets
 
 
-def build(run_dir, cfg) -> dict:
-    section = cfg[SECTION]
-    items = build_items(run_dir, cfg)
+def build(run_dir, cfg, section_name=SECTION) -> dict:
+    section = cfg[section_name]
+    items = build_items(run_dir, cfg, section_name)
     sheets = assign(items, section["annotators"], random.Random(section["seed"] + 1))
-    folder = check_dir(run_dir)
+    folder = check_dir(run_dir, section_name)
     folder.mkdir(parents=True, exist_ok=True)
     for annotator, sheet in sheets.items():
         with open(folder / f"sheet_a{annotator}.csv", "w", encoding="utf-8", newline="") as f:
