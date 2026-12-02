@@ -1,0 +1,17 @@
+{
+  "section": "main_rewrite_check_second",
+  "sha256": "e10385d751a229b2eebfc386e03af2e38974081d2c304a63e4219560429d6611",
+  "locked_at": "2026-12-02T05:36:04.576451+00:00",
+  "values": {
+    "rewriter": "llama4",
+    "per_cell": 10,
+    "shared_per_cell": 2,
+    "decoys": 10,
+    "shared_decoys": 2,
+    "annotators": 2,
+    "seed": 20261105,
+    "ci_level": 0.95,
+    "tie_rule": "both_pass",
+    "plain_tie_rule": "both_yes"
+  }
+}

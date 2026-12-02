@@ -23,13 +23,20 @@ from sameteacher.core.lock import verify_lock
 from sameteacher.core.paths import MAIN, human_eval_dir, prompts_path, results_dir
 from sameteacher.eval.rewrite_check_page import render
 from sameteacher.style_norm import main_retention as primary
+from sameteacher.style_norm import second_rewriter as secondary
 
 SECTION = "main_rewrite_check"
+SECOND_SECTION = "main_rewrite_check_second"
 LABELS = ("kept", "added", "plain")
 
 
-def check_dir(run_dir):
-    return human_eval_dir(run_dir, "rewrite_fidelity")
+def check_dir(run_dir, section=SECTION):
+    if section == SECTION:
+        return human_eval_dir(run_dir, "rewrite_fidelity")
+    elif section == SECOND_SECTION:
+        return human_eval_dir(run_dir, "rewrite_fidelity_llama4")
+    else:
+        raise ValueError(f"Unknown section: {section}")
 
 
 def analyzed_pairs(run_dir, cfg) -> tuple[dict, list]:
@@ -46,11 +53,62 @@ def analyzed_pairs(run_dir, cfg) -> tuple[dict, list]:
             usable[source["cell"]].append({"key": source["key"], "prompt_id": source["prompt_id"], "original": source["text"], "rewrite": rewritten["text"]})
     return usable, cells
 
+def analyzed_second_pairs(run_dir, cfg) -> tuple[dict, list]:
+    main_cfg = cfg["main_grid"]
+    h2 = cfg[secondary.SECTION]
+    rewriter = cfg[SECOND_SECTION]["rewriter"]
 
-def build_items(run_dir, cfg) -> list[dict]:
-    section = cfg[SECTION]
+    _, _, _, cells = primary.grid(main_cfg)
+
+    subset = secondary.prompt_subset(run_dir, cfg)
+    sources = secondary.select_sources(run_dir, cfg, subset)
+
+    triples, prompts = secondary.matched_triples(
+        run_dir, cells, sources, rewriter, h2["min_pairs"]
+    )
+
+    keep = set(prompts)
+
+    first = {}
+    for row in read_jsonl(primary.rewrites_path(run_dir)):
+        key = f"{row['student']}|{row['prompt_id']}|{row['sample_idx']}"
+        first[key] = row
+
+    second = {}
+    for row in read_jsonl(secondary.second_path(run_dir, rewriter)):
+        key = f"{row['student']}|{row['prompt_id']}|{row['sample_idx']}"
+        second[key] = row
+
+    usable = defaultdict(list)
+
+    for source in sources:
+        if source["prompt_id"] not in keep:
+            continue
+
+        one = first.get(source["key"])
+        two = second.get(source["key"])
+
+        if secondary.usable(one) and secondary.usable(two):
+            usable[source["cell"]].append({
+                "key": source["key"],
+                "prompt_id": source["prompt_id"],
+                "original": source["text"],
+                "rewrite": two["text"]
+            })
+
+    return usable, cells
+
+def build_items(run_dir, cfg, section_name=SECTION) -> list[dict]:
+    section = cfg[section_name]
     rng = random.Random(section["seed"])
-    usable, cells = analyzed_pairs(run_dir, cfg)
+
+    if section_name == SECTION:
+        usable, cells = analyzed_pairs(run_dir, cfg)
+    elif section_name == SECOND_SECTION:
+        usable, cells = analyzed_second_pairs(run_dir, cfg)
+    else:
+        raise ValueError(f"Unknown section: {section_name}")
+    
     path = prompts_path(run_dir, cfg["main_grid"]["test_split"])
     prompts = {p["prompt_id"]: p["prompt"] for p in read_jsonl(path)} if path.exists() else {}
     by_stratum = defaultdict(list)
@@ -100,11 +158,11 @@ def assign(items, annotators: int, rng) -> dict:
     return sheets
 
 
-def build(run_dir, cfg) -> dict:
-    section = cfg[SECTION]
-    items = build_items(run_dir, cfg)
+def build(run_dir, cfg, section_name=SECTION) -> dict:
+    section = cfg[section_name]
+    items = build_items(run_dir, cfg, section_name)
     sheets = assign(items, section["annotators"], random.Random(section["seed"] + 1))
-    folder = check_dir(run_dir)
+    folder = check_dir(run_dir, section_name)
     folder.mkdir(parents=True, exist_ok=True)
     for annotator, sheet in sheets.items():
         with open(folder / f"sheet_a{annotator}.csv", "w", encoding="utf-8", newline="") as f:
@@ -169,13 +227,48 @@ def majority(votes: list[str]) -> str:
     return Counter(votes).most_common(1)[0][0]
 
 
-def score(run_dir, cfg, sheets=None) -> dict:
-    """Scores of the filled sheets in `sheets` (default: the check's own folder, which holds the key)."""
-    section = cfg[SECTION]
-    folder = check_dir(run_dir)
+def aggregate_labels(by, section):
+    final = {}
+
+    for label in LABELS:
+        votes = [v[label] for v in by.values()]
+
+        if label == "kept" and section.get("tie_rule") == "both_pass":
+            final[label] = "Y" if all(v == "Y" for v in votes) else "N"
+
+        elif label == "added" and section.get("tie_rule") == "both_pass":
+            final[label] = "N" if all(v == "N" for v in votes) else "Y"
+
+        elif label == "plain" and section.get("plain_tie_rule") == "both_yes":
+            final[label] = "Y" if all(v == "Y" for v in votes) else "N"
+
+        else:
+            final[label] = majority(votes)
+
+    return final
+
+
+def score(run_dir, cfg, sheets=None, section_name=SECTION) -> dict:
+    """Score the filled annotation sheets."""
+    section = cfg[section_name]
+    folder = check_dir(run_dir, section_name)
+
     key = read_json(folder / "key_DO_NOT_OPEN.json")
     labels = read_sheets(sheets or folder, section["annotators"])
-    final = {item_id: {k: majority([v[k] for v in by.values()]) for k in LABELS} for item_id, by in labels.items()}
+
+    if set(labels) != set(key):
+        raise SystemExit("Annotation sheets contain missing or unexpected items.")
+
+    for item_id, info in key.items():
+        expected = section["annotators"] if info["shared"] else 1
+
+        if len(labels[item_id]) != expected:
+            raise SystemExit(f"Incorrect number of annotations for {item_id}")
+
+    final = {}
+
+    for item_id, by in labels.items():
+        final[item_id] = aggregate_labels(by, section)
 
     def rates(ids):
         passed = sum(final[i]["kept"] == "Y" and final[i]["added"] == "N" for i in ids)
@@ -198,20 +291,39 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     add_common_args(parser)
     parser.add_argument("action", choices=["build", "html", "score"])
+    parser.add_argument("--section", choices=[SECTION, SECOND_SECTION], default=SECTION)
+
     args = parser.parse_args()
     cfg = load_yaml(args.config)
-    for name in ("main_grid", primary.SECTION, SECTION):
+    section_name = args.section
+
+    for name in ("main_grid", primary.SECTION, section_name):
         verify_lock(cfg, args.run_dir, name)
+
+    if section_name == SECOND_SECTION:
+        verify_lock(cfg, args.run_dir, secondary.SECTION)
+
+    folder = check_dir(args.run_dir, section_name)
+
     if args.action == "build":
-        if (check_dir(args.run_dir) / "key_DO_NOT_OPEN.json").exists():
+        if (folder / "key_DO_NOT_OPEN.json").exists():
             raise SystemExit("Sheets already exist. They are built once; remove the folder by hand to rebuild.")
-        print(build(args.run_dir, cfg), check_dir(args.run_dir))
+
+        print(build(args.run_dir, cfg, section_name), folder)
+
     elif args.action == "html":
-        for path in write_pages(check_dir(args.run_dir), cfg[SECTION]["annotators"]):
+        for path in write_pages(folder, cfg[section_name]["annotators"]):
             print(path)
+
     else:
-        result = score(args.run_dir, cfg)
-        path = results_dir(args.run_dir, MAIN, "style_norm") / "rewrite_check.json"
+        result = score(args.run_dir, cfg, section_name=section_name)
+
+        if section_name == SECOND_SECTION:
+            filename = "rewrite_check_llama4.json"
+        else:
+            filename = "rewrite_check.json"
+
+        path = results_dir(args.run_dir, MAIN, "style_norm") / filename
         write_json(path, result)
         print(result["real"], result["decoy"], result["kappa_shared"], path)
 
