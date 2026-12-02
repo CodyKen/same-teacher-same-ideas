@@ -25,11 +25,17 @@ from sameteacher.eval.rewrite_check_page import render
 from sameteacher.style_norm import main_retention as primary
 
 SECTION = "main_rewrite_check"
+SECOND_SECTION = "main_rewrite_check_second"
 LABELS = ("kept", "added", "plain")
 
 
-def check_dir(run_dir):
-    return human_eval_dir(run_dir, "rewrite_fidelity")
+def check_dir(run_dir, section=SECTION):
+    if section == SECTION:
+        return human_eval_dir(run_dir, "rewrite_fidelity")
+    elif section == SECOND_SECTION:
+        return human_eval_dir(run_dir, "rewrite_fidelity_llama4")
+    else:
+        raise ValueError(f"Unknown section: {section}")
 
 
 def analyzed_pairs(run_dir, cfg) -> tuple[dict, list]:
