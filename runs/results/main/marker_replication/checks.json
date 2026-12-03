@@ -1,0 +1,49 @@
+{
+  "note": "exploratory checks of the absent class of main_marker_replication; no decision rule",
+  "prompts": 188,
+  "habit_top_k_locked": 100,
+  "habit_top_k_check": 1000,
+  "selections": {
+    "absent": 1903,
+    "absent never": 1006,
+    "absent used": 897,
+    "masked all": 2393,
+    "masked absent": 866
+  },
+  "prompts_with_masked_selection": 179,
+  "mean d_test absent": {
+    "estimate": 0.11314024864995291,
+    "ci_low": 0.10455559395081616,
+    "ci_high": 0.12130220570599591
+  },
+  "mean d_test absent never": {
+    "estimate": 0.10277679591775114,
+    "ci_low": 0.09292369558946492,
+    "ci_high": 0.11125123282833035
+  },
+  "mean d_test absent used": {
+    "estimate": 0.12476302841427275,
+    "ci_low": 0.11217258196991399,
+    "ci_high": 0.13738796973585268
+  },
+  "mean d_test masked all": {
+    "estimate": 0.13192625460079782,
+    "ci_low": 0.12357844067696062,
+    "ci_high": 0.13906893336357645
+  },
+  "mean d_test masked absent": {
+    "estimate": 0.10653369685538068,
+    "ci_low": 0.09351160494055166,
+    "ci_high": 0.11884933666241458
+  },
+  "share never of absent": {
+    "estimate": 0.5286389910667367,
+    "ci_low": 0.49430803894804665,
+    "ci_high": 0.5661998497003471
+  },
+  "share absent of masked": {
+    "estimate": 0.36188884245716674,
+    "ci_low": 0.33134468988537286,
+    "ci_high": 0.39472413076542157
+  }
+}

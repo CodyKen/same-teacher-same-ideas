@@ -1,0 +1,92 @@
+{
+  "note": "length and formatting of the H3 training answers; position 0 = content teacher's own answers, 1 = style teacher's (self rewrites: the other teacher's); exploratory, no state",
+  "prompts": 4902,
+  "style": {
+    "deepseek in deepseek": {
+      "mean_words": 45.75285597715218,
+      "formatted_share": 0.06844145246838025
+    },
+    "deepseek in gemma": {
+      "mean_words": 54.396062831497346,
+      "formatted_share": 0.09756221950224399
+    },
+    "gemma in deepseek": {
+      "mean_words": 56.851387188902486,
+      "formatted_share": 0.1284169726642187
+    },
+    "gemma in gemma": {
+      "mean_words": 62.704814361485106,
+      "formatted_share": 0.1717156262749898
+    },
+    "own deepseek": {
+      "mean_words": 43.15947572419421,
+      "formatted_share": 0.07787637698898409
+    },
+    "own gemma": {
+      "mean_words": 63.05145858833129,
+      "formatted_share": 0.19645042839657284
+    }
+  },
+  "position": {
+    "deepseek in deepseek": {
+      "length": {
+        "estimate": 0.13037313930294658,
+        "ci_low": 0.12395514642019329,
+        "ci_high": 0.13697305180552716
+      },
+      "formatting": {
+        "estimate": -1.1102230246251565e-16,
+        "ci_low": -1.1102230246251565e-16,
+        "ci_high": 5.551115123125783e-17
+      }
+    },
+    "deepseek in gemma": {
+      "length": {
+        "estimate": 0.5648801923895374,
+        "ci_low": 0.5524881945533695,
+        "ci_high": 0.5776988343031063
+      },
+      "formatting": {
+        "estimate": 0.16602150537634414,
+        "ci_low": 0.1356256895423041,
+        "ci_high": 0.1972717042268285
+      }
+    },
+    "gemma in deepseek": {
+      "length": {
+        "estimate": 0.3116869465339632,
+        "ci_low": 0.30342425129484557,
+        "ci_high": 0.3201744529892933
+      },
+      "formatting": {
+        "estimate": 0.573763440860215,
+        "ci_low": 0.5353775376959247,
+        "ci_high": 0.6139617163744583
+      }
+    },
+    "gemma in gemma": {
+      "length": {
+        "estimate": 0.01742632844668024,
+        "ci_low": 0.009309510534696691,
+        "ci_high": 0.02519692688239183
+      },
+      "formatting": {
+        "estimate": 0.2086021505376346,
+        "ci_low": 0.1820034923044241,
+        "ci_high": 0.2385828804530446
+      }
+    },
+    "cross pooled": {
+      "length": {
+        "estimate": 0.4382835694617503,
+        "ci_low": 0.4295913171054309,
+        "ci_high": 0.4469066398866354
+      },
+      "formatting": {
+        "estimate": 0.36989247311827955,
+        "ci_low": 0.34695087344312575,
+        "ci_high": 0.39288922021559564
+      }
+    }
+  }
+}

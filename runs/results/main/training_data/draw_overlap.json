@@ -1,0 +1,31 @@
+{
+  "note": "share of prompts on which two training draws give the same answer (case and whitespace ignored); descriptive, no state",
+  "within teacher": {
+    "deepseek": {
+      "draws": 9,
+      "pairs of draws": 36,
+      "same answer": 0.0871979208856487,
+      "lowest pair": 0.08201701093560146,
+      "highest pair": 0.09295261239368165
+    },
+    "gemma": {
+      "draws": 9,
+      "pairs of draws": 36,
+      "same answer": 0.11557718271827183,
+      "lowest pair": 0.1117861482381531,
+      "highest pair": 0.12132874215110391
+    },
+    "glm": {
+      "draws": 9,
+      "pairs of draws": 36,
+      "same answer": 0.07106350403584415,
+      "lowest pair": 0.06482982171799027,
+      "highest pair": 0.07659574468085106
+    }
+  },
+  "between teachers, same draw": {
+    "deepseek-gemma": 0.01858644044913481,
+    "deepseek-glm": 0.01944763319602944,
+    "gemma-glm": 0.028519335524242562
+  }
+}
