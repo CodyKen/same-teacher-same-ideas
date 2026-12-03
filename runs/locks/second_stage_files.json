@@ -1,0 +1,15 @@
+{
+  "section": "second_stage_files",
+  "sha256": "eef11dc7af620cabc63c2fef3b8f71b6d138cdf2bb67a695a9e5c9312b7863f3",
+  "locked_at": "2026-12-03T06:38:01.431276+00:00",
+  "values": {
+    "arms": [
+      "same150",
+      "new150"
+    ],
+    "embedder": "sentence-transformers/all-mpnet-base-v2",
+    "bootstrap": 2000,
+    "bootstrap_seed": 0,
+    "ci_level": 0.95
+  }
+}

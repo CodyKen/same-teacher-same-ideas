@@ -1,0 +1,108 @@
+{
+  "readings": {
+    "written": {
+      "closer": "CLOSER_WITHOUT_SHARED_FILE",
+      "file": "NO_FILE_EFFECT_DETECTED"
+    },
+    "rewritten": {
+      "closer": "CLOSER_WITHOUT_SHARED_FILE",
+      "file": "NO_FILE_EFFECT_DETECTED"
+    }
+  },
+  "arms": [
+    "same150",
+    "new150"
+  ],
+  "embedder": "sentence-transformers/all-mpnet-base-v2",
+  "prompts_used": 188,
+  "written S_file": {
+    "estimate": 0.00036310327259149455,
+    "ci_low": -0.00033218163471827997,
+    "ci_high": 0.00103459473342655
+  },
+  "written T_file": {
+    "estimate": 0.003788008651025875,
+    "ci_low": 0.002651001502594701,
+    "ci_high": 0.0050140452089492485
+  },
+  "written N_file": {
+    "estimate": 0.004038548551959048,
+    "ci_low": 0.0027052293789860326,
+    "ci_high": 0.005421175742244546
+  },
+  "written carryover_file": {
+    "estimate": -1.449283212929606,
+    "ci_low": -12.455609840082323,
+    "ci_high": 15.464041325256362
+  },
+  "written G_shared": {
+    "estimate": 0.020958679094118002,
+    "ci_low": 0.018163357209414237,
+    "ci_high": 0.023913826298543276
+  },
+  "written G_disjoint": {
+    "estimate": 0.021321782366709497,
+    "ci_low": 0.018394134213474207,
+    "ci_high": 0.02431105488633855
+  },
+  "written G_before": {
+    "estimate": 0.0632351887352923,
+    "ci_low": 0.05592057371531874,
+    "ci_high": 0.07146172607812948
+  },
+  "written G_disjoint - G_before": {
+    "estimate": -0.0419134063685828,
+    "ci_low": -0.04930872424366949,
+    "ci_high": -0.035237134354525974
+  },
+  "written S_file / (G_before - G_shared)": {
+    "estimate": 0.008588771298136162,
+    "ci_low": -0.007862235430054983,
+    "ci_high": 0.024928208927130577
+  },
+  "rewritten S_file": {
+    "estimate": 0.0006587038094058965,
+    "ci_low": -9.682834088960839e-05,
+    "ci_high": 0.0014658342541611633
+  },
+  "rewritten T_file": {
+    "estimate": 0.0037167944967744144,
+    "ci_low": 0.002530305447536558,
+    "ci_high": 0.00500164561240742
+  },
+  "rewritten N_file": {
+    "estimate": 0.0038266319070722164,
+    "ci_low": 0.002588584575227194,
+    "ci_high": 0.005166885247511779
+  },
+  "rewritten carryover_file": {
+    "estimate": -5.997080663318206,
+    "ci_low": -20.78887375955733,
+    "ci_high": 26.23706740826843
+  },
+  "rewritten G_shared": {
+    "estimate": 0.01931359953782027,
+    "ci_low": 0.016657637767097434,
+    "ci_high": 0.022039751494006117
+  },
+  "rewritten G_disjoint": {
+    "estimate": 0.019972303347226168,
+    "ci_low": 0.017309806031234415,
+    "ci_high": 0.022701445045048726
+  },
+  "rewritten G_before": {
+    "estimate": 0.059304665734476215,
+    "ci_low": 0.05184264325417898,
+    "ci_high": 0.06759108465680097
+  },
+  "rewritten G_disjoint - G_before": {
+    "estimate": -0.03933236238725005,
+    "ci_low": -0.04705650959748454,
+    "ci_high": -0.03228951878746613
+  },
+  "rewritten S_file / (G_before - G_shared)": {
+    "estimate": 0.016471274013218917,
+    "ci_low": -0.0023929383760066033,
+    "ci_high": 0.03781562869801593
+  }
+}

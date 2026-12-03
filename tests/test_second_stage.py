@@ -94,26 +94,21 @@ def test_training_uses_the_runs_own_steps(tmp_path, monkeypatch):
     assert calls[0][calls[0].index("--init-adapter") + 1] == tmp_path / "models" / "X__t_a__s0" / "adapter"
 
 
-def test_a_stage_that_removes_the_teachers_ideas_is_erased_and_one_that_keeps_them_survives(workspace):
-    ws = workspace(separation=1.0)
-    configure(ws)
+def prepare_later(ws, idea_of):
+    """Writes the persistence and second-stage students, idea_of(label, teacher) -> (rng -> idea), their
+    manifests and locks, and rewrites every student. Parents write their teacher's ideas."""
     write_main(ws, lambda base, teacher, rng: f"{teacher}{rng.randrange(3)}")
-
-    def later(name, stage, teacher, keep):
-        write_student(ws, stage, name, lambda rng: f"{teacher}{rng.randrange(3)}" if rng.random() < keep else f"human{rng.randrange(3)}")
-
     persist, second = [], []
-    keep = {"same150": 0.0, "new150": 0.95, "new50": 0.95}
     for base in ("X", "Y"):
         for teacher in ("t_a", "t_b"):
             for seed in (0, 1):
                 name = persist_name(base, teacher, seed)
                 persist.append({"student": name, "stage": "persist", "base": base, "teacher": teacher, "seed": seed})
-                later(name, "persist", teacher, 0.0)
-                for arm, share in keep.items():
+                write_student(ws, "persist", name, idea_of("after600", teacher))
+                for arm in ws.cfg["second_stage_students"]["arms"]:
                     name = second_stage.student_name(base, teacher, seed, arm)
                     second.append({"student": name, "stage": "second", "arm": arm, "base": base, "teacher": teacher, "seed": seed})
-                    later(name, "second", teacher, share)
+                    write_student(ws, "second", name, idea_of(arm, teacher))
     folder = ws.run_dir / "train_data"
     folder.mkdir(parents=True, exist_ok=True)
     for name, section, runs in (("extra", "extra_students", human_runs(ws)), ("stretch", "stretch_students", persist),
@@ -125,6 +120,17 @@ def test_a_stage_that_removes_the_teachers_ideas_is_erased_and_one_that_keeps_th
     ws.run("sameteacher.style_norm.main_retention", "--max-usd", "5")
     for which in ("extra", "stretch", "second_stage"):
         ws.run("sameteacher.style_norm.rewrite_students", which, "--max-usd", "5")
+
+
+def test_a_stage_that_removes_the_teachers_ideas_is_erased_and_one_that_keeps_them_survives(workspace):
+    ws = workspace(separation=1.0)
+    configure(ws)
+    keep = {"after600": 0.0, "same150": 0.0, "new150": 0.95, "new50": 0.95}
+
+    def idea_of(label, teacher):
+        return lambda rng: f"{teacher}{rng.randrange(3)}" if rng.random() < keep[label] else f"human{rng.randrange(3)}"
+
+    prepare_later(ws, idea_of)
     ws.run("sameteacher.analysis.second_stage")
     out = json.loads((ws.run_dir / "results" / "main" / "stretch" / "second_stage.json").read_text())
 
