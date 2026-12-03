@@ -875,3 +875,50 @@ second_stage_analysis:
   bootstrap: 2000
   bootstrap_seed: 0
   ci_level: 0.95
+
+main_marker_replication:
+  # Cross-fitted replication of the words that one teacher's students prefer on a prompt, without
+  # hand-picked words (outside reviewer, 2026-12-02; Table 2 picked its markers after reading the
+  # answers). Locked before any word is selected or counted on the test answers.
+  # Answers: the H1 prompts, usable answers and word budgets of main_shared_teacher (every student's
+  # and teacher's answers, cleaned and cut to one word budget per prompt).
+  # Words: lowercase runs of letters with at least min_token_length letters, minus scikit-learn's
+  # English stopwords, reduced to Snowball (Porter2) English stems. An answer uses a stem if one of
+  # its tokens has it; a group's share of a stem is over the group's answers.
+  # Masks, applied before selection: (1) on each prompt, the stems of the prompt's own words, found
+  # the same way; (2) on every prompt, global habits: for each teacher, the habit_top_k stems with
+  # the largest log-odds z-score (Monroe et al. 2008, informative Dirichlet prior proportional to the
+  # pooled counts, total habit_prior) for that teacher's training answers against the other two
+  # teachers', counting the answers that use each stem in all main-grid training draws. Training
+  # answers only; the union over teachers is masked.
+  # Cross-fitting: each base h is held out in turn. On prompt p, for teacher a, stem w and base x,
+  # d_x = share of w in the answers of a's students on x (three seeds pooled) minus its share in the
+  # answers of the other two teachers' students on x. An unmasked w is selected for (p, a, h) if
+  # d_x >= select_min on both bases x != h. Its test value is d_h on the held-out base, which no
+  # selection used, so with no shared preference its expectation is 0.
+  # Replication: the mean d_h over all selections of the three folds (per-prompt sums over per-prompt
+  # counts); intervals bootstrap prompts. Also reported: the number of selections and of prompts with
+  # one, the mean selection difference (d_x averaged over the two selection bases), the share of
+  # selections with d_h > 0, and the mean d_h per teacher and per held-out base.
+  # Visibility in the teacher: v = share of w in teacher a's own test answers to p minus its share in
+  # the other two teachers' test answers to p (same word budget). Classes: visible if v >=
+  # visible_min, weak if 0 < v < visible_min, absent if v <= 0. Per class: the share of selections
+  # and the mean d_h with its interval.
+  # State: REPLICATES if the interval of the pooled mean d_h lies above 0; NOT_REPLICATED otherwise.
+  # Per visibility class the same reading is reported, not part of the state. Prediction:
+  # REPLICATES, with a larger mean d_h for visible than for absent selections.
+  # Reported, not part of the state: the pooled reading with each habit_top_k in habit_sensitivity,
+  # and the examples_k selections with the largest selection difference, with their prompt, teacher,
+  # stem, d_h and v.
+  min_token_length: 3
+  stopwords: sklearn_english
+  stemmer: snowball_english
+  habit_top_k: 100
+  habit_prior: 1000
+  habit_sensitivity: [0, 300]
+  select_min: 0.10
+  visible_min: 0.10
+  examples_k: 20
+  bootstrap: 2000
+  bootstrap_seed: 0
+  ci_level: 0.95

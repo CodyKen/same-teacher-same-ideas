@@ -1,0 +1,698 @@
+{
+  "note": "within-model spread and distinct-2 of each group's own answers to one prompt; descriptive, no state",
+  "embedder": "sentence-transformers/all-mpnet-base-v2",
+  "rewriter": "gpt_oss",
+  "prompts_used": 183,
+  "answers_per_group": 10,
+  "rows": {
+    "untuned base": [
+      "X|untuned|0",
+      "Y|untuned|0",
+      "Z|untuned|0"
+    ],
+    "teacher students": [
+      "X|deepseek|0",
+      "X|gemma|0",
+      "X|glm|0",
+      "X|deepseek|1",
+      "X|gemma|1",
+      "X|glm|1",
+      "X|deepseek|2",
+      "X|gemma|2",
+      "X|glm|2",
+      "Y|deepseek|0",
+      "Y|gemma|0",
+      "Y|glm|0",
+      "Y|deepseek|1",
+      "Y|gemma|1",
+      "Y|glm|1",
+      "Y|deepseek|2",
+      "Y|gemma|2",
+      "Y|glm|2",
+      "Z|deepseek|0",
+      "Z|gemma|0",
+      "Z|glm|0",
+      "Z|deepseek|1",
+      "Z|gemma|1",
+      "Z|glm|1",
+      "Z|deepseek|2",
+      "Z|gemma|2",
+      "Z|glm|2"
+    ],
+    "teacher students deepseek": [
+      "X|deepseek|0",
+      "X|deepseek|1",
+      "X|deepseek|2",
+      "Y|deepseek|0",
+      "Y|deepseek|1",
+      "Y|deepseek|2",
+      "Z|deepseek|0",
+      "Z|deepseek|1",
+      "Z|deepseek|2"
+    ],
+    "teacher students gemma": [
+      "X|gemma|0",
+      "X|gemma|1",
+      "X|gemma|2",
+      "Y|gemma|0",
+      "Y|gemma|1",
+      "Y|gemma|2",
+      "Z|gemma|0",
+      "Z|gemma|1",
+      "Z|gemma|2"
+    ],
+    "teacher students glm": [
+      "X|glm|0",
+      "X|glm|1",
+      "X|glm|2",
+      "Y|glm|0",
+      "Y|glm|1",
+      "Y|glm|2",
+      "Z|glm|0",
+      "Z|glm|1",
+      "Z|glm|2"
+    ],
+    "human-data students": [
+      "X|human|0",
+      "X|human|1",
+      "Y|human|0",
+      "Y|human|1",
+      "Z|human|0",
+      "Z|human|1"
+    ],
+    "second-stage parents": [
+      "X|deepseek|0",
+      "X|deepseek|1",
+      "X|gemma|0",
+      "X|gemma|1",
+      "Y|deepseek|0",
+      "Y|deepseek|1",
+      "Y|gemma|0",
+      "Y|gemma|1"
+    ],
+    "second stage after600": [
+      "X|deepseek>after600|0",
+      "X|deepseek>after600|1",
+      "X|gemma>after600|0",
+      "X|gemma>after600|1",
+      "Y|deepseek>after600|0",
+      "Y|deepseek>after600|1",
+      "Y|gemma>after600|0",
+      "Y|gemma>after600|1"
+    ],
+    "second stage same150": [
+      "X|deepseek>same150|0",
+      "X|deepseek>same150|1",
+      "X|gemma>same150|0",
+      "X|gemma>same150|1",
+      "Y|deepseek>same150|0",
+      "Y|deepseek>same150|1",
+      "Y|gemma>same150|0",
+      "Y|gemma>same150|1"
+    ],
+    "second stage new150": [
+      "X|deepseek>new150|0",
+      "X|deepseek>new150|1",
+      "X|gemma>new150|0",
+      "X|gemma>new150|1",
+      "Y|deepseek>new150|0",
+      "Y|deepseek>new150|1",
+      "Y|gemma>new150|0",
+      "Y|gemma>new150|1"
+    ],
+    "second stage new50": [
+      "X|deepseek>new50|0",
+      "X|deepseek>new50|1",
+      "X|gemma>new50|0",
+      "X|gemma>new50|1",
+      "Y|deepseek>new50|0",
+      "Y|deepseek>new50|1",
+      "Y|gemma>new50|0",
+      "Y|gemma>new50|1"
+    ],
+    "teacher deepseek": [
+      "teacher|deepseek"
+    ],
+    "teacher gemma": [
+      "teacher|gemma"
+    ],
+    "teacher glm": [
+      "teacher|glm"
+    ],
+    "teachers": [
+      "teacher|deepseek",
+      "teacher|gemma",
+      "teacher|glm"
+    ]
+  },
+  "spread written | untuned base": {
+    "estimate": 0.8603843327519503,
+    "ci_low": 0.8408815413620211,
+    "ci_high": 0.8805902128578112
+  },
+  "spread written | teacher students": {
+    "estimate": 0.7238737738311696,
+    "ci_low": 0.701811889176006,
+    "ci_high": 0.7475479224957595
+  },
+  "spread written | teacher students - untuned": {
+    "estimate": -0.13651055892078076,
+    "ci_low": -0.1519863560409118,
+    "ci_high": -0.12083216172181478
+  },
+  "spread written | teacher students - human": {
+    "estimate": -0.1777701881319055,
+    "ci_low": -0.19270990058746815,
+    "ci_high": -0.1625093003972043
+  },
+  "spread written | teacher students deepseek": {
+    "estimate": 0.7037327017254027,
+    "ci_low": 0.6816795365440049,
+    "ci_high": 0.7275336758549299
+  },
+  "spread written | teacher students deepseek - untuned": {
+    "estimate": -0.1566516310265475,
+    "ci_low": -0.1716852842918799,
+    "ci_high": -0.14114739429325956
+  },
+  "spread written | teacher students deepseek - human": {
+    "estimate": -0.19791126023767228,
+    "ci_low": -0.21293142856644193,
+    "ci_high": -0.18278939144858677
+  },
+  "spread written | teacher students gemma": {
+    "estimate": 0.7318708054238188,
+    "ci_low": 0.7095358941712002,
+    "ci_high": 0.7558192913149387
+  },
+  "spread written | teacher students gemma - untuned": {
+    "estimate": -0.12851352732813154,
+    "ci_low": -0.1448744110390062,
+    "ci_high": -0.1114144804818529
+  },
+  "spread written | teacher students gemma - human": {
+    "estimate": -0.1697731565392563,
+    "ci_low": -0.18529845045109802,
+    "ci_high": -0.1531841817788183
+  },
+  "spread written | teacher students glm": {
+    "estimate": 0.736017814344287,
+    "ci_low": 0.7125591271649083,
+    "ci_high": 0.7607105571284823
+  },
+  "spread written | teacher students glm - untuned": {
+    "estimate": -0.12436651840766316,
+    "ci_low": -0.14101657191611427,
+    "ci_high": -0.10742876521949725
+  },
+  "spread written | teacher students glm - human": {
+    "estimate": -0.16562614761878794,
+    "ci_low": -0.1818243947505401,
+    "ci_high": -0.14917876756767673
+  },
+  "spread written | human-data students": {
+    "estimate": 0.901643961963075,
+    "ci_low": 0.8836616435627329,
+    "ci_high": 0.9208903964319682
+  },
+  "spread written | human-data students - untuned": {
+    "estimate": 0.04125962921112477,
+    "ci_low": 0.02958981934282198,
+    "ci_high": 0.052824055265809
+  },
+  "spread written | second-stage parents": {
+    "estimate": 0.7042639256016318,
+    "ci_low": 0.6823064911938933,
+    "ci_high": 0.7279842763303404
+  },
+  "spread written | second-stage parents - untuned": {
+    "estimate": -0.09400118765432598,
+    "ci_low": -0.10936365374856505,
+    "ci_high": -0.07717967863037409
+  },
+  "spread written | second-stage parents - human": {
+    "estimate": -0.19141694430952294,
+    "ci_low": -0.2073429056685903,
+    "ci_high": -0.1750571513761941
+  },
+  "spread written | second stage after600": {
+    "estimate": 0.8889857418483167,
+    "ci_low": 0.8711828063757355,
+    "ci_high": 0.9079516055004547
+  },
+  "spread written | second stage after600 - untuned": {
+    "estimate": 0.09072062859235898,
+    "ci_low": 0.07737078585140708,
+    "ci_high": 0.10476685860105135
+  },
+  "spread written | second stage after600 - human": {
+    "estimate": -0.006695128062837993,
+    "ci_low": -0.013210908360922431,
+    "ci_high": 4.2118524608392635e-05
+  },
+  "spread written | second stage after600 - parent": {
+    "estimate": 0.18472181624668496,
+    "ci_low": 0.16926064985142078,
+    "ci_high": 0.1997344102801437
+  },
+  "spread written | second stage same150": {
+    "estimate": 0.8919566107968304,
+    "ci_low": 0.8732732316220023,
+    "ci_high": 0.9114743659689675
+  },
+  "spread written | second stage same150 - untuned": {
+    "estimate": 0.09369149754087276,
+    "ci_low": 0.08159059296990157,
+    "ci_high": 0.10691450536477651
+  },
+  "spread written | second stage same150 - human": {
+    "estimate": -0.0037242591143242104,
+    "ci_low": -0.011298980572682677,
+    "ci_high": 0.004128720591902919
+  },
+  "spread written | second stage same150 - parent": {
+    "estimate": 0.18769268519519874,
+    "ci_low": 0.17348737700477845,
+    "ci_high": 0.2016265341003553
+  },
+  "spread written | second stage new150": {
+    "estimate": 0.8976167322006923,
+    "ci_low": 0.8787810725607041,
+    "ci_high": 0.9167263281785406
+  },
+  "spread written | second stage new150 - untuned": {
+    "estimate": 0.09935161894473457,
+    "ci_low": 0.08703399995608266,
+    "ci_high": 0.11235925451710889
+  },
+  "spread written | second stage new150 - human": {
+    "estimate": 0.0019358622895375988,
+    "ci_low": -0.005591341795299815,
+    "ci_high": 0.009808430309814174
+  },
+  "spread written | second stage new150 - parent": {
+    "estimate": 0.19335280659906057,
+    "ci_low": 0.1786569826364681,
+    "ci_high": 0.2076726879882737
+  },
+  "spread written | second stage new50": {
+    "estimate": 0.9040683538688634,
+    "ci_low": 0.8847084475876251,
+    "ci_high": 0.9245640068842877
+  },
+  "spread written | second stage new50 - untuned": {
+    "estimate": 0.10580324061290566,
+    "ci_low": 0.09267301947787773,
+    "ci_high": 0.11918016627506786
+  },
+  "spread written | second stage new50 - human": {
+    "estimate": 0.008387483957708691,
+    "ci_low": -0.0004581903359576528,
+    "ci_high": 0.017053460741736724
+  },
+  "spread written | second stage new50 - parent": {
+    "estimate": 0.19980442826723166,
+    "ci_low": 0.18453850148251502,
+    "ci_high": 0.2141185492514512
+  },
+  "spread written | teacher deepseek": {
+    "estimate": 0.5177157028983264,
+    "ci_low": 0.49086159881447244,
+    "ci_high": 0.5450917724201598
+  },
+  "spread written | teacher gemma": {
+    "estimate": 0.4947687850138422,
+    "ci_low": 0.4712582921716248,
+    "ci_high": 0.5190147750620502
+  },
+  "spread written | teacher glm": {
+    "estimate": 0.6102884960086842,
+    "ci_low": 0.5824751342000245,
+    "ci_high": 0.6400274337615802
+  },
+  "spread written | teachers": {
+    "estimate": 0.5409243279736176,
+    "ci_low": 0.517853823153634,
+    "ci_high": 0.5660796220691562
+  },
+  "spread rewritten | untuned base": {
+    "estimate": 0.8763912686269872,
+    "ci_low": 0.8574279036511107,
+    "ci_high": 0.8954131414962977
+  },
+  "spread rewritten | teacher students": {
+    "estimate": 0.7607121451523987,
+    "ci_low": 0.739211895886006,
+    "ci_high": 0.7840325085901632
+  },
+  "spread rewritten | teacher students - untuned": {
+    "estimate": -0.11567912347458857,
+    "ci_low": -0.12997410644183457,
+    "ci_high": -0.10070969046278494
+  },
+  "spread rewritten | teacher students - human": {
+    "estimate": -0.14897008748435858,
+    "ci_low": -0.16220415591609358,
+    "ci_high": -0.13483510990372233
+  },
+  "spread rewritten | teacher students deepseek": {
+    "estimate": 0.7444637468199523,
+    "ci_low": 0.7230605546516697,
+    "ci_high": 0.7673421764936585
+  },
+  "spread rewritten | teacher students deepseek - untuned": {
+    "estimate": -0.13192752180703493,
+    "ci_low": -0.14618328567021102,
+    "ci_high": -0.11695666656474714
+  },
+  "spread rewritten | teacher students deepseek - human": {
+    "estimate": -0.16521848581680498,
+    "ci_low": -0.17882477859198415,
+    "ci_high": -0.15064604682448707
+  },
+  "spread rewritten | teacher students gemma": {
+    "estimate": 0.7663990260198602,
+    "ci_low": 0.7450084460157322,
+    "ci_high": 0.7905919530270522
+  },
+  "spread rewritten | teacher students gemma - untuned": {
+    "estimate": -0.109992242607127,
+    "ci_low": -0.12584379365886983,
+    "ci_high": -0.09354715941698723
+  },
+  "spread rewritten | teacher students gemma - human": {
+    "estimate": -0.143283206616897,
+    "ci_low": -0.15842014082151393,
+    "ci_high": -0.12799403491573258
+  },
+  "spread rewritten | teacher students glm": {
+    "estimate": 0.7712736626173835,
+    "ci_low": 0.7486217181750625,
+    "ci_high": 0.7953022063085605
+  },
+  "spread rewritten | teacher students glm - untuned": {
+    "estimate": -0.10511760600960376,
+    "ci_low": -0.12138820444947886,
+    "ci_high": -0.08913981876342282
+  },
+  "spread rewritten | teacher students glm - human": {
+    "estimate": -0.13840857001937376,
+    "ci_low": -0.1529822948730717,
+    "ci_high": -0.12273166446527142
+  },
+  "spread rewritten | human-data students": {
+    "estimate": 0.9096822326367574,
+    "ci_low": 0.8922893732086339,
+    "ci_high": 0.9285751465340406
+  },
+  "spread rewritten | human-data students - untuned": {
+    "estimate": 0.03329096400977005,
+    "ci_low": 0.022817367797972374,
+    "ci_high": 0.04375316926251734
+  },
+  "spread rewritten | second-stage parents": {
+    "estimate": 0.7445808103699543,
+    "ci_low": 0.7233726114073614,
+    "ci_high": 0.7681138623294663
+  },
+  "spread rewritten | second-stage parents - untuned": {
+    "estimate": -0.07198956504944401,
+    "ci_low": -0.08669375224576423,
+    "ci_high": -0.05636382961451742
+  },
+  "spread rewritten | second-stage parents - human": {
+    "estimate": -0.1596278794184364,
+    "ci_low": -0.1745616096318746,
+    "ci_high": -0.1435765805293356
+  },
+  "spread rewritten | second stage after600": {
+    "estimate": 0.8971767458782702,
+    "ci_low": 0.8794561352082987,
+    "ci_high": 0.9151380493361262
+  },
+  "spread rewritten | second stage after600 - untuned": {
+    "estimate": 0.08060637045887203,
+    "ci_low": 0.0681740751330832,
+    "ci_high": 0.09371687127500784
+  },
+  "spread rewritten | second stage after600 - human": {
+    "estimate": -0.007031943910120353,
+    "ci_low": -0.013762685216418422,
+    "ci_high": -0.00022718097693064706
+  },
+  "spread rewritten | second stage after600 - parent": {
+    "estimate": 0.15259593550831604,
+    "ci_low": 0.1377979304647295,
+    "ci_high": 0.16679442061825264
+  },
+  "spread rewritten | second stage same150": {
+    "estimate": 0.9010077236738419,
+    "ci_low": 0.8819888860039397,
+    "ci_high": 0.9202606758833624
+  },
+  "spread rewritten | second stage same150 - untuned": {
+    "estimate": 0.08443734825444356,
+    "ci_low": 0.07254935207910346,
+    "ci_high": 0.09674220780740844
+  },
+  "spread rewritten | second stage same150 - human": {
+    "estimate": -0.0032009661145488283,
+    "ci_low": -0.010615716127776181,
+    "ci_high": 0.0043766744764916765
+  },
+  "spread rewritten | second stage same150 - parent": {
+    "estimate": 0.15642691330388758,
+    "ci_low": 0.14206833252021742,
+    "ci_high": 0.16957787303782923
+  },
+  "spread rewritten | second stage new150": {
+    "estimate": 0.9077794965963093,
+    "ci_low": 0.8893835606186354,
+    "ci_high": 0.9266749560031409
+  },
+  "spread rewritten | second stage new150 - untuned": {
+    "estimate": 0.09120912117691102,
+    "ci_low": 0.07917547949614458,
+    "ci_high": 0.10379862290518539
+  },
+  "spread rewritten | second stage new150 - human": {
+    "estimate": 0.0035708068079186306,
+    "ci_low": -0.0035892407438600517,
+    "ci_high": 0.011133025008285526
+  },
+  "spread rewritten | second stage new150 - parent": {
+    "estimate": 0.16319868622635503,
+    "ci_low": 0.14936130345419202,
+    "ci_high": 0.17716682473939852
+  },
+  "spread rewritten | second stage new50": {
+    "estimate": 0.9176422273707907,
+    "ci_low": 0.898771116391256,
+    "ci_high": 0.9374962740079537
+  },
+  "spread rewritten | second stage new50 - untuned": {
+    "estimate": 0.10107185195139248,
+    "ci_low": 0.08846588562209604,
+    "ci_high": 0.11435549548588923
+  },
+  "spread rewritten | second stage new50 - human": {
+    "estimate": 0.013433537582400096,
+    "ci_low": 0.005149829328731249,
+    "ci_high": 0.02169747203132645
+  },
+  "spread rewritten | second stage new50 - parent": {
+    "estimate": 0.1730614170008365,
+    "ci_low": 0.15849119032092704,
+    "ci_high": 0.18645238055679164
+  },
+  "distinct2 written | untuned base": {
+    "estimate": 0.7692027054456324,
+    "ci_low": 0.7570654115108784,
+    "ci_high": 0.7806119782823104
+  },
+  "distinct2 written | teacher students": {
+    "estimate": 0.7682354775092652,
+    "ci_low": 0.7532149239759728,
+    "ci_high": 0.7830161361458886
+  },
+  "distinct2 written | teacher students - untuned": {
+    "estimate": -0.0009672279363672065,
+    "ci_low": -0.011404863126489553,
+    "ci_high": 0.00958276575441339
+  },
+  "distinct2 written | teacher students - human": {
+    "estimate": -0.041535013672722165,
+    "ci_low": -0.05227205280987908,
+    "ci_high": -0.030783177816659683
+  },
+  "distinct2 written | teacher students deepseek": {
+    "estimate": 0.7723973357839371,
+    "ci_low": 0.7564603135594143,
+    "ci_high": 0.7873979212424705
+  },
+  "distinct2 written | teacher students deepseek - untuned": {
+    "estimate": 0.00319463033830478,
+    "ci_low": -0.007814430238059436,
+    "ci_high": 0.013449180793937155
+  },
+  "distinct2 written | teacher students deepseek - human": {
+    "estimate": -0.03737315539805018,
+    "ci_low": -0.04794828776791008,
+    "ci_high": -0.02685414528578634
+  },
+  "distinct2 written | teacher students gemma": {
+    "estimate": 0.7573361768485475,
+    "ci_low": 0.7425365538868657,
+    "ci_high": 0.7726175159793536
+  },
+  "distinct2 written | teacher students gemma - untuned": {
+    "estimate": -0.011866528597084702,
+    "ci_low": -0.02303099973187007,
+    "ci_high": -0.00036093651420609466
+  },
+  "distinct2 written | teacher students gemma - human": {
+    "estimate": -0.05243431433343967,
+    "ci_low": -0.06364339978572614,
+    "ci_high": -0.04067832235273111
+  },
+  "distinct2 written | teacher students glm": {
+    "estimate": 0.7749729198953106,
+    "ci_low": 0.7586991042358958,
+    "ci_high": 0.7904374971627003
+  },
+  "distinct2 written | teacher students glm - untuned": {
+    "estimate": 0.0057702144496783025,
+    "ci_low": -0.0054322204142741755,
+    "ci_high": 0.016910272896160396
+  },
+  "distinct2 written | teacher students glm - human": {
+    "estimate": -0.03479757128667666,
+    "ci_low": -0.04645207932448759,
+    "ci_high": -0.023572653845438968
+  },
+  "distinct2 written | human-data students": {
+    "estimate": 0.8097704911819874,
+    "ci_low": 0.7990455141870673,
+    "ci_high": 0.8198415664115772
+  },
+  "distinct2 written | human-data students - untuned": {
+    "estimate": 0.040567785736355,
+    "ci_low": 0.03361075119385286,
+    "ci_high": 0.047512107301773625
+  },
+  "distinct2 written | second-stage parents": {
+    "estimate": 0.7545365698717084,
+    "ci_low": 0.7391002010594397,
+    "ci_high": 0.7696601284515792
+  },
+  "distinct2 written | second-stage parents - untuned": {
+    "estimate": 0.0008970586256598495,
+    "ci_low": -0.010095812403311076,
+    "ci_high": 0.011553389253463662
+  },
+  "distinct2 written | second-stage parents - human": {
+    "estimate": -0.052858928637525796,
+    "ci_low": -0.06379911946704063,
+    "ci_high": -0.04159971998419402
+  },
+  "distinct2 written | second stage after600": {
+    "estimate": 0.803957637291676,
+    "ci_low": 0.7913194973230117,
+    "ci_high": 0.8156099212537972
+  },
+  "distinct2 written | second stage after600 - untuned": {
+    "estimate": 0.05031812604562752,
+    "ci_low": 0.0415075312508986,
+    "ci_high": 0.058487220721565966
+  },
+  "distinct2 written | second stage after600 - human": {
+    "estimate": -0.0034378612175581247,
+    "ci_low": -0.007570104926927106,
+    "ci_high": 0.0009079608033631249
+  },
+  "distinct2 written | second stage after600 - parent": {
+    "estimate": 0.04942106741996767,
+    "ci_low": 0.03813517943580382,
+    "ci_high": 0.06069099395633947
+  },
+  "distinct2 written | second stage same150": {
+    "estimate": 0.8021444840281624,
+    "ci_low": 0.7901056162678995,
+    "ci_high": 0.8134796029301143
+  },
+  "distinct2 written | second stage same150 - untuned": {
+    "estimate": 0.04850497278211392,
+    "ci_low": 0.04074911460434466,
+    "ci_high": 0.056530666880632297
+  },
+  "distinct2 written | second stage same150 - human": {
+    "estimate": -0.005251014481071722,
+    "ci_low": -0.010306988028853768,
+    "ci_high": -0.00033860437782205934
+  },
+  "distinct2 written | second stage same150 - parent": {
+    "estimate": 0.04760791415645407,
+    "ci_low": 0.03585526012364015,
+    "ci_high": 0.05851689258966432
+  },
+  "distinct2 written | second stage new150": {
+    "estimate": 0.8046898316184024,
+    "ci_low": 0.7925361280037148,
+    "ci_high": 0.8157070863340619
+  },
+  "distinct2 written | second stage new150 - untuned": {
+    "estimate": 0.05105032037235378,
+    "ci_low": 0.042854639022307656,
+    "ci_high": 0.05924820002389993
+  },
+  "distinct2 written | second stage new150 - human": {
+    "estimate": -0.002705666890831862,
+    "ci_low": -0.007755175397983956,
+    "ci_high": 0.00197864618699603
+  },
+  "distinct2 written | second stage new150 - parent": {
+    "estimate": 0.05015326174669393,
+    "ci_low": 0.038743456235784915,
+    "ci_high": 0.06103214571812079
+  },
+  "distinct2 written | second stage new50": {
+    "estimate": 0.7995484466491385,
+    "ci_low": 0.7872840087155549,
+    "ci_high": 0.8109818062208599
+  },
+  "distinct2 written | second stage new50 - untuned": {
+    "estimate": 0.04590893540309007,
+    "ci_low": 0.03744856292508635,
+    "ci_high": 0.0540356049183574
+  },
+  "distinct2 written | second stage new50 - human": {
+    "estimate": -0.007847051860095572,
+    "ci_low": -0.013195473167201393,
+    "ci_high": -0.002502044033636932
+  },
+  "distinct2 written | second stage new50 - parent": {
+    "estimate": 0.045011876777430224,
+    "ci_low": 0.033540544888300626,
+    "ci_high": 0.056016364786725725
+  },
+  "distinct2 written | teacher deepseek": {
+    "estimate": 0.5025141523887517,
+    "ci_low": 0.4792342040655546,
+    "ci_high": 0.5251406431569433
+  },
+  "distinct2 written | teacher gemma": {
+    "estimate": 0.4589484869349933,
+    "ci_low": 0.4377914343609844,
+    "ci_high": 0.48124369081274515
+  },
+  "distinct2 written | teacher glm": {
+    "estimate": 0.6192672112970417,
+    "ci_low": 0.5939375219451746,
+    "ci_high": 0.6434713062263543
+  },
+  "distinct2 written | teachers": {
+    "estimate": 0.5269099502069289,
+    "ci_low": 0.5063346452339232,
+    "ci_high": 0.5482360884709145
+  }
+}

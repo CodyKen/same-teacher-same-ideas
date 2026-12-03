@@ -1,0 +1,22 @@
+{
+  "section": "main_marker_replication",
+  "sha256": "2ab163e5ec6445df7f600e94c7954aeab95db076c9611920b2fc7db5f6a53cf0",
+  "locked_at": "2026-12-03T02:32:38.567436+00:00",
+  "values": {
+    "min_token_length": 3,
+    "stopwords": "sklearn_english",
+    "stemmer": "snowball_english",
+    "habit_top_k": 100,
+    "habit_prior": 1000,
+    "habit_sensitivity": [
+      0,
+      300
+    ],
+    "select_min": 0.1,
+    "visible_min": 0.1,
+    "examples_k": 20,
+    "bootstrap": 2000,
+    "bootstrap_seed": 0,
+    "ci_level": 0.95
+  }
+}
