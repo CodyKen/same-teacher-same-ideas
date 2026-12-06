@@ -1,0 +1,12 @@
+{
+  "section": "mixed_teacher_analysis",
+  "sha256": "3ffe1d57daa203cac684db15d222e81d7bc7a05760211dbdae422ec2a64cd0a7",
+  "locked_at": "2026-12-05T20:49:14.457238+00:00",
+  "values": {
+    "toward_at": 0.5,
+    "embedder": "sentence-transformers/all-mpnet-base-v2",
+    "bootstrap": 2000,
+    "bootstrap_seed": 0,
+    "ci_level": 0.95
+  }
+}

@@ -1,0 +1,1107 @@
+{
+  "readings": {
+    "written": {
+      "toward humans": "STAYS_WITH_TEACHERS",
+      "spread": "STAYS_WITH_TEACHERS",
+      "bases": "CLOSER"
+    },
+    "rewritten": {
+      "toward humans": "STAYS_WITH_TEACHERS",
+      "spread": "STAYS_WITH_TEACHERS",
+      "bases": "CLOSER"
+    }
+  },
+  "readings_of": "virtual (prediction; no mixed students)",
+  "embedder": "sentence-transformers/all-mpnet-base-v2",
+  "rewriter": "gpt_oss",
+  "students": {
+    "X|deepseek|0": "X__deepseek__s0",
+    "X|gemma|0": "X__gemma__s0",
+    "X|glm|0": "X__glm__s0",
+    "X|deepseek|1": "X__deepseek__s1",
+    "X|gemma|1": "X__gemma__s1",
+    "X|glm|1": "X__glm__s1",
+    "Y|deepseek|0": "Y__deepseek__s0",
+    "Y|gemma|0": "Y__gemma__s0",
+    "Y|glm|0": "Y__glm__s0",
+    "Y|deepseek|1": "Y__deepseek__s1",
+    "Y|gemma|1": "Y__gemma__s1",
+    "Y|glm|1": "Y__glm__s1",
+    "X|human|0": "X__human__s0",
+    "X|human|1": "X__human__s1",
+    "Y|human|0": "Y__human__s0",
+    "Y|human|1": "Y__human__s1",
+    "X|untuned|0": "X__untuned",
+    "Y|untuned|0": "Y__untuned",
+    "X|deepseek>after600|0": "X__deepseek__s0__then_human",
+    "X|deepseek>after600|1": "X__deepseek__s1__then_human",
+    "X|gemma>after600|0": "X__gemma__s0__then_human",
+    "X|gemma>after600|1": "X__gemma__s1__then_human",
+    "Y|deepseek>after600|0": "Y__deepseek__s0__then_human",
+    "Y|deepseek>after600|1": "Y__deepseek__s1__then_human",
+    "Y|gemma>after600|0": "Y__gemma__s0__then_human",
+    "Y|gemma>after600|1": "Y__gemma__s1__then_human",
+    "X|deepseek>same150|0": "X__deepseek__s0__then_same150",
+    "X|deepseek>same150|1": "X__deepseek__s1__then_same150",
+    "X|gemma>same150|0": "X__gemma__s0__then_same150",
+    "X|gemma>same150|1": "X__gemma__s1__then_same150",
+    "Y|deepseek>same150|0": "Y__deepseek__s0__then_same150",
+    "Y|deepseek>same150|1": "Y__deepseek__s1__then_same150",
+    "Y|gemma>same150|0": "Y__gemma__s0__then_same150",
+    "Y|gemma>same150|1": "Y__gemma__s1__then_same150",
+    "X|deepseek>new150|0": "X__deepseek__s0__then_new150",
+    "X|deepseek>new150|1": "X__deepseek__s1__then_new150",
+    "X|gemma>new150|0": "X__gemma__s0__then_new150",
+    "X|gemma>new150|1": "X__gemma__s1__then_new150",
+    "Y|deepseek>new150|0": "Y__deepseek__s0__then_new150",
+    "Y|deepseek>new150|1": "Y__deepseek__s1__then_new150",
+    "Y|gemma>new150|0": "Y__gemma__s0__then_new150",
+    "Y|gemma>new150|1": "Y__gemma__s1__then_new150",
+    "X|deepseek>new50|0": "X__deepseek__s0__then_new50",
+    "X|deepseek>new50|1": "X__deepseek__s1__then_new50",
+    "X|gemma>new50|0": "X__gemma__s0__then_new50",
+    "X|gemma>new50|1": "X__gemma__s1__then_new50",
+    "Y|deepseek>new50|0": "Y__deepseek__s0__then_new50",
+    "Y|deepseek>new50|1": "Y__deepseek__s1__then_new50",
+    "Y|gemma>new50|0": "Y__gemma__s0__then_new50",
+    "Y|gemma>new50|1": "Y__gemma__s1__then_new50"
+  },
+  "prompts_used": 188,
+  "answers_used": 140265,
+  "written N human": {
+    "estimate": 0.0019184728178256042,
+    "ci_low": -0.0003753260512615544,
+    "ci_high": 0.004220449263054501
+  },
+  "written G human": {
+    "estimate": 0.0289014773240895,
+    "ci_low": 0.02416611305487181,
+    "ci_high": 0.03404444212475791
+  },
+  "written spread human": {
+    "estimate": 0.8877674680236186,
+    "ci_low": 0.86965454288437,
+    "ci_high": 0.9066075436331894
+  },
+  "written U": {
+    "estimate": 0.0622367549206577,
+    "ci_low": 0.054147249851511814,
+    "ci_high": 0.07100488536648722
+  },
+  "written spread untuned": {
+    "estimate": 0.7962681869193872,
+    "ci_low": 0.7774744525856169,
+    "ci_high": 0.8152746478136969
+  },
+  "written N deepseek": {
+    "estimate": 0.011391329591329203,
+    "ci_low": 0.008853552558111936,
+    "ci_high": 0.014228249853563007
+  },
+  "written G deepseek": {
+    "estimate": 0.059317832888078764,
+    "ci_low": 0.05215789612422024,
+    "ci_high": 0.06740711229197115
+  },
+  "written spread deepseek": {
+    "estimate": 0.685346348046129,
+    "ci_low": 0.6614863619726502,
+    "ci_high": 0.7081282122353331
+  },
+  "written H deepseek": {
+    "estimate": 0.12745007263260352,
+    "ci_low": 0.11811378065406992,
+    "ci_high": 0.13739180376964655
+  },
+  "written N gemma": {
+    "estimate": 0.009068962642378364,
+    "ci_low": 0.00654129925969415,
+    "ci_high": 0.011681257256645318
+  },
+  "written G gemma": {
+    "estimate": 0.06712665704787196,
+    "ci_low": 0.057421673064724524,
+    "ci_high": 0.07853859437339011
+  },
+  "written spread gemma": {
+    "estimate": 0.7059695975171373,
+    "ci_low": 0.6825574632368372,
+    "ci_high": 0.7279736753956044
+  },
+  "written H gemma": {
+    "estimate": 0.14353565767732437,
+    "ci_low": 0.1328797877375937,
+    "ci_high": 0.15469794566360312
+  },
+  "written N glm": {
+    "estimate": 0.00863547381225074,
+    "ci_low": 0.006219013427786914,
+    "ci_high": 0.011289804491112826
+  },
+  "written G glm": {
+    "estimate": 0.052782120884983325,
+    "ci_low": 0.04584775320990937,
+    "ci_high": 0.06028403250188892
+  },
+  "written spread glm": {
+    "estimate": 0.7159423661431439,
+    "ci_low": 0.6904725239137463,
+    "ci_high": 0.7410664675486
+  },
+  "written H glm": {
+    "estimate": 0.11085185155998131,
+    "ci_low": 0.10163775715281022,
+    "ci_high": 0.12052900146415438
+  },
+  "written N virtual": {
+    "estimate": 0.0019533898268863366,
+    "ci_low": 0.0009675596531254256,
+    "ci_high": 0.0029833065633515987
+  },
+  "written G virtual": {
+    "estimate": 0.04830880969054155,
+    "ci_low": 0.04161762439914543,
+    "ci_high": 0.0554206077240457
+  },
+  "written spread virtual": {
+    "estimate": 0.7248832738749647,
+    "ci_low": 0.7017750775563151,
+    "ci_high": 0.7481046246799332
+  },
+  "written H virtual": {
+    "estimate": 0.10866641880095974,
+    "ci_low": 0.10031440978646455,
+    "ci_high": 0.1172903612916382
+  },
+  "written N deepseek>after600": {
+    "estimate": 0.0037636758478294266,
+    "ci_low": 0.0009918591801342687,
+    "ci_high": 0.006818676985991305
+  },
+  "written G deepseek>after600": {
+    "estimate": 0.025441417077191563,
+    "ci_low": 0.02146839260974528,
+    "ci_high": 0.029839807490756952
+  },
+  "written spread deepseek>after600": {
+    "estimate": 0.8844175993259711,
+    "ci_low": 0.865184418431562,
+    "ci_high": 0.9026452954288741
+  },
+  "written H deepseek>after600": {
+    "estimate": 0.0016695071896217035,
+    "ci_low": -0.00012854565529523803,
+    "ci_high": 0.0038980975258945893
+  },
+  "written N gemma>after600": {
+    "estimate": 0.004065235340443836,
+    "ci_low": 0.0017001630394166984,
+    "ci_high": 0.006315706697897699
+  },
+  "written G gemma>after600": {
+    "estimate": 0.0240677623105946,
+    "ci_low": 0.020552962483895987,
+    "ci_high": 0.027742073561655957
+  },
+  "written spread gemma>after600": {
+    "estimate": 0.8841549686320405,
+    "ci_low": 0.8657783440155897,
+    "ci_high": 0.9039767322906002
+  },
+  "written H gemma>after600": {
+    "estimate": 0.0019226939802194608,
+    "ci_low": 0.00033622096201623287,
+    "ci_high": 0.0035492453970321154
+  },
+  "written N deepseek>same150": {
+    "estimate": 0.0046818022511771655,
+    "ci_low": 0.0024582118421415436,
+    "ci_high": 0.007078509049972538
+  },
+  "written G deepseek>same150": {
+    "estimate": 0.02267608825402706,
+    "ci_low": 0.019011347272855972,
+    "ci_high": 0.0264823973988367
+  },
+  "written spread deepseek>same150": {
+    "estimate": 0.8851531293274181,
+    "ci_low": 0.8652484785382065,
+    "ci_high": 0.9049171204272229
+  },
+  "written H deepseek>same150": {
+    "estimate": 0.006434415309989591,
+    "ci_low": 0.004323874647775555,
+    "ci_high": 0.009043912695001209
+  },
+  "written N gemma>same150": {
+    "estimate": 0.0043253536196953355,
+    "ci_low": 0.001894815128854501,
+    "ci_high": 0.007068505840999173
+  },
+  "written G gemma>same150": {
+    "estimate": 0.021455221337782375,
+    "ci_low": 0.01731619970307453,
+    "ci_high": 0.025843630702029354
+  },
+  "written spread gemma>same150": {
+    "estimate": 0.8861201834090305,
+    "ci_low": 0.8665363289068856,
+    "ci_high": 0.9051687410306327
+  },
+  "written H gemma>same150": {
+    "estimate": 0.006804845445137793,
+    "ci_low": 0.0044912434019971584,
+    "ci_high": 0.009047952083253444
+  },
+  "written N deepseek>new150": {
+    "estimate": 0.003264560568561734,
+    "ci_low": 0.0007963427089057879,
+    "ci_high": 0.0057659363200097315
+  },
+  "written G deepseek>new150": {
+    "estimate": 0.021335936337661995,
+    "ci_low": 0.017631493094411026,
+    "ci_high": 0.025419875874122096
+  },
+  "written spread deepseek>new150": {
+    "estimate": 0.8901308906049474,
+    "ci_low": 0.8690149515819285,
+    "ci_high": 0.9104828902593287
+  },
+  "written H deepseek>new150": {
+    "estimate": 0.007849532242252183,
+    "ci_low": 0.005322444504847454,
+    "ci_high": 0.010860166019856976
+  },
+  "written N gemma>new150": {
+    "estimate": 0.003831700018957301,
+    "ci_low": 0.0013198666706310074,
+    "ci_high": 0.006363159890554529
+  },
+  "written G gemma>new150": {
+    "estimate": 0.018272672227542346,
+    "ci_low": 0.014686595531833234,
+    "ci_high": 0.02208205967726858
+  },
+  "written spread gemma>new150": {
+    "estimate": 0.8966913578808692,
+    "ci_low": 0.8769856651692619,
+    "ci_high": 0.9164097027417343
+  },
+  "written H gemma>new150": {
+    "estimate": 0.0074663551213648635,
+    "ci_low": 0.0053968581948160505,
+    "ci_high": 0.009704348160061771
+  },
+  "written N deepseek>new50": {
+    "estimate": 0.005567131116918011,
+    "ci_low": 0.002863645337237711,
+    "ci_high": 0.008454218162032663
+  },
+  "written G deepseek>new50": {
+    "estimate": 0.01915170256499539,
+    "ci_low": 0.01526268907808651,
+    "ci_high": 0.02317770317252999
+  },
+  "written spread deepseek>new50": {
+    "estimate": 0.8998709608457139,
+    "ci_low": 0.8792852398114366,
+    "ci_high": 0.920479937289359
+  },
+  "written H deepseek>new50": {
+    "estimate": 0.012185307946405464,
+    "ci_low": 0.009517399989191143,
+    "ci_high": 0.015048237965173293
+  },
+  "written N gemma>new50": {
+    "estimate": 0.0031697444928410136,
+    "ci_low": 0.0007287614672418342,
+    "ci_high": 0.005638387442444035
+  },
+  "written G gemma>new50": {
+    "estimate": 0.021870211040860555,
+    "ci_low": 0.01798303667236478,
+    "ci_high": 0.025887799130689608
+  },
+  "written spread gemma>new50": {
+    "estimate": 0.9008250655910743,
+    "ci_low": 0.8804359609215192,
+    "ci_high": 0.9217193070511858
+  },
+  "written H gemma>new50": {
+    "estimate": 0.01416281276007406,
+    "ci_low": 0.011655201338905729,
+    "ci_high": 0.01670242938251169
+  },
+  "written N single": {
+    "estimate": 0.009698588681986102,
+    "ci_low": 0.008029312695941444,
+    "ci_high": 0.011361206840102089
+  },
+  "written G single": {
+    "estimate": 0.05974220360697802,
+    "ci_low": 0.05284990856155045,
+    "ci_high": 0.0671910451728582
+  },
+  "written H single": {
+    "estimate": 0.12727919395663642,
+    "ci_low": 0.11869410136896077,
+    "ci_high": 0.13654611111735634
+  },
+  "written spread single": {
+    "estimate": 0.7024194372354701,
+    "ci_low": 0.6793089160524105,
+    "ci_high": 0.725239618091147
+  },
+  "written N after600": {
+    "estimate": 0.003914455594136631,
+    "ci_low": 0.0020614316558617072,
+    "ci_high": 0.005839915231345529
+  },
+  "written G after600": {
+    "estimate": 0.024754589693893082,
+    "ci_low": 0.021553937178422355,
+    "ci_high": 0.02816108198623781
+  },
+  "written H after600": {
+    "estimate": 0.0017961005849205821,
+    "ci_low": 0.0003859380188987275,
+    "ci_high": 0.003361811439347329
+  },
+  "written spread after600": {
+    "estimate": 0.8842862839790058,
+    "ci_low": 0.8654246093223019,
+    "ci_high": 0.9026539210796382
+  },
+  "written N same150": {
+    "estimate": 0.004503577935436251,
+    "ci_low": 0.0026579364767521044,
+    "ci_high": 0.0064289733686719915
+  },
+  "written G same150": {
+    "estimate": 0.022065654795904718,
+    "ci_low": 0.018713169109401257,
+    "ci_high": 0.025421744192081087
+  },
+  "written H same150": {
+    "estimate": 0.006619630377563692,
+    "ci_low": 0.0046080643133927296,
+    "ci_high": 0.008732643333844199
+  },
+  "written spread same150": {
+    "estimate": 0.8856366563682243,
+    "ci_low": 0.8660459290965112,
+    "ci_high": 0.9051172782352167
+  },
+  "written N new150": {
+    "estimate": 0.0035481302937595176,
+    "ci_low": 0.001919420637604023,
+    "ci_high": 0.005336936768063953
+  },
+  "written G new150": {
+    "estimate": 0.019804304282602173,
+    "ci_low": 0.016744333428145707,
+    "ci_high": 0.022955058804187082
+  },
+  "written H new150": {
+    "estimate": 0.007657943681808523,
+    "ci_low": 0.005619396738369043,
+    "ci_high": 0.009991655908199046
+  },
+  "written spread new150": {
+    "estimate": 0.8934111242429084,
+    "ci_low": 0.8734053483068781,
+    "ci_high": 0.9129596922694824
+  },
+  "written N new50": {
+    "estimate": 0.004368437804879512,
+    "ci_low": 0.002529336249008634,
+    "ci_high": 0.0061726976279685205
+  },
+  "written G new50": {
+    "estimate": 0.02051095680292797,
+    "ci_low": 0.01735121373028585,
+    "ci_high": 0.023859615645662094
+  },
+  "written H new50": {
+    "estimate": 0.013174060353239762,
+    "ci_low": 0.010823027467021887,
+    "ci_high": 0.015664939268468334
+  },
+  "written spread new50": {
+    "estimate": 0.9003480132183941,
+    "ci_low": 0.8797776065035546,
+    "ci_high": 0.920589791598396
+  },
+  "written c_H virtual": {
+    "estimate": 0.1462358031746963,
+    "ci_low": 0.13131990565813803,
+    "ci_high": 0.16332417619397022
+  },
+  "written c_spread virtual": {
+    "estimate": 0.12119814029840212,
+    "ci_low": 0.10766078964053581,
+    "ci_high": 0.1362589332407357
+  },
+  "written G virtual - single": {
+    "estimate": -0.011433393916436468,
+    "ci_low": -0.013459066780699231,
+    "ci_high": -0.009444871961834633
+  },
+  "written M virtual deepseek": {
+    "estimate": 0.0028819089848560932,
+    "ci_low": 0.00027802446719330827,
+    "ci_high": 0.005377411574476103
+  },
+  "written M virtual gemma": {
+    "estimate": 0.006033745619639023,
+    "ci_low": 0.003181178211580556,
+    "ci_high": 0.009240231281801932
+  },
+  "written M virtual glm": {
+    "estimate": -0.008809608169514808,
+    "ci_low": -0.010549376503992458,
+    "ci_high": -0.0068862990625888545
+  },
+  "written U - G single": {
+    "estimate": 0.002494551313679684,
+    "ci_low": -0.007546392849319765,
+    "ci_high": 0.013335014050040218
+  },
+  "written U - G virtual": {
+    "estimate": 0.013927945230116152,
+    "ci_low": 0.004049545323664095,
+    "ci_high": 0.024697415639456165
+  },
+  "written U - G human": {
+    "estimate": 0.0333352775965682,
+    "ci_low": 0.02418672911900335,
+    "ci_high": 0.043477913269322876
+  },
+  "written U - G after600": {
+    "estimate": 0.03748216522676462,
+    "ci_low": 0.02903375192088016,
+    "ci_high": 0.04626976841465516
+  },
+  "written U - G same150": {
+    "estimate": 0.04017110012475299,
+    "ci_low": 0.031886712506803444,
+    "ci_high": 0.04901347789396739
+  },
+  "written U - G new150": {
+    "estimate": 0.04243245063805553,
+    "ci_low": 0.03403986768554212,
+    "ci_high": 0.0516006507934853
+  },
+  "written U - G new50": {
+    "estimate": 0.04172579811772973,
+    "ci_low": 0.03349587620813633,
+    "ci_high": 0.050552765454330684
+  },
+  "written spread single - human": {
+    "estimate": -0.18534803078814854,
+    "ci_low": -0.2011414685244772,
+    "ci_high": -0.16984669972157948
+  },
+  "written spread virtual - human": {
+    "estimate": -0.16288419414865396,
+    "ci_low": -0.17849036872358276,
+    "ci_high": -0.14752062833083146
+  },
+  "written spread untuned - human": {
+    "estimate": -0.09149928110423144,
+    "ci_low": -0.10347105648787802,
+    "ci_high": -0.07971929935909795
+  },
+  "written spread after600 - human": {
+    "estimate": -0.0034811840446128395,
+    "ci_low": -0.008789779334115039,
+    "ci_high": 0.0018972595467289133
+  },
+  "written spread same150 - human": {
+    "estimate": -0.0021308116553943046,
+    "ci_low": -0.008695892203843987,
+    "ci_high": 0.004487957493175937
+  },
+  "written spread new150 - human": {
+    "estimate": 0.00564365621928975,
+    "ci_low": -0.0013055196276086948,
+    "ci_high": 0.012688499321957019
+  },
+  "written spread new50 - human": {
+    "estimate": 0.012580545194775472,
+    "ci_low": 0.004376629715026582,
+    "ci_high": 0.020525005528216733
+  },
+  "rewritten N human": {
+    "estimate": 0.0015039532341115395,
+    "ci_low": -0.0006298561616571155,
+    "ci_high": 0.0036020628768825853
+  },
+  "rewritten G human": {
+    "estimate": 0.024167726229759403,
+    "ci_low": 0.02054961736798174,
+    "ci_high": 0.02816041241390381
+  },
+  "rewritten spread human": {
+    "estimate": 0.8958330243119292,
+    "ci_low": 0.8771633139909595,
+    "ci_high": 0.9146938354279475
+  },
+  "rewritten U": {
+    "estimate": 0.05628567065215543,
+    "ci_low": 0.04817912912213642,
+    "ci_high": 0.06510053219510055
+  },
+  "rewritten spread untuned": {
+    "estimate": 0.8104460494002741,
+    "ci_low": 0.7915503140258522,
+    "ci_high": 0.8296821602730285
+  },
+  "rewritten N deepseek": {
+    "estimate": 0.009260890516924374,
+    "ci_low": 0.0070027318620830455,
+    "ci_high": 0.011800536606711615
+  },
+  "rewritten G deepseek": {
+    "estimate": 0.056461117529161595,
+    "ci_low": 0.049330116006291044,
+    "ci_high": 0.06394120569818185
+  },
+  "rewritten spread deepseek": {
+    "estimate": 0.7289374485399654,
+    "ci_low": 0.7050608643001918,
+    "ci_high": 0.7515327893812527
+  },
+  "rewritten H deepseek": {
+    "estimate": 0.09653111964547972,
+    "ci_low": 0.08903558812679493,
+    "ci_high": 0.10419393436916756
+  },
+  "rewritten N gemma": {
+    "estimate": 0.007463386920857667,
+    "ci_low": 0.005142581438983404,
+    "ci_high": 0.009858282751745766
+  },
+  "rewritten G gemma": {
+    "estimate": 0.06214807249791586,
+    "ci_low": 0.05196252363713292,
+    "ci_high": 0.0736780818717938
+  },
+  "rewritten spread gemma": {
+    "estimate": 0.7409110667530031,
+    "ci_low": 0.7183960819870651,
+    "ci_high": 0.7626231355770418
+  },
+  "rewritten H gemma": {
+    "estimate": 0.11497762197301029,
+    "ci_low": 0.10574961172248064,
+    "ci_high": 0.12433205333983577
+  },
+  "rewritten N glm": {
+    "estimate": 0.006959524774108441,
+    "ci_low": 0.004634324295318549,
+    "ci_high": 0.009597972527200115
+  },
+  "rewritten G glm": {
+    "estimate": 0.04986382300863123,
+    "ci_low": 0.042864225248018195,
+    "ci_high": 0.057006444839936624
+  },
+  "rewritten spread glm": {
+    "estimate": 0.7524686617860333,
+    "ci_low": 0.7270286930228657,
+    "ci_high": 0.7767635124552952
+  },
+  "rewritten H glm": {
+    "estimate": 0.08672520489834028,
+    "ci_low": 0.07919114499887575,
+    "ci_high": 0.09431261172054672
+  },
+  "rewritten N virtual": {
+    "estimate": 0.0014144778983340436,
+    "ci_low": 0.00042085040394433047,
+    "ci_high": 0.0024575334687478743
+  },
+  "rewritten G virtual": {
+    "estimate": 0.045931343624132266,
+    "ci_low": 0.039437036729425196,
+    "ci_high": 0.05277465098745953
+  },
+  "rewritten spread virtual": {
+    "estimate": 0.7596047782225805,
+    "ci_low": 0.7362010242203275,
+    "ci_high": 0.7820338341738666
+  },
+  "rewritten H virtual": {
+    "estimate": 0.08434624375151033,
+    "ci_low": 0.0777127987612584,
+    "ci_high": 0.09113239525817458
+  },
+  "rewritten N deepseek>after600": {
+    "estimate": 0.0046594933279740245,
+    "ci_low": 0.0022168339610425546,
+    "ci_high": 0.00723919321814848
+  },
+  "rewritten G deepseek>after600": {
+    "estimate": 0.020786933769012576,
+    "ci_low": 0.01708413622822622,
+    "ci_high": 0.02497954238646989
+  },
+  "rewritten spread deepseek>after600": {
+    "estimate": 0.892418930074862,
+    "ci_low": 0.8735372827858952,
+    "ci_high": 0.9106565056551585
+  },
+  "rewritten H deepseek>after600": {
+    "estimate": 0.000641533132839388,
+    "ci_low": -0.0008065903857973664,
+    "ci_high": 0.002112804161321577
+  },
+  "rewritten N gemma>after600": {
+    "estimate": 0.0033459734105444456,
+    "ci_low": 0.0009347750012791327,
+    "ci_high": 0.005648138692769323
+  },
+  "rewritten G gemma>after600": {
+    "estimate": 0.022379234170728134,
+    "ci_low": 0.018572869333696028,
+    "ci_high": 0.026154965577858912
+  },
+  "rewritten spread gemma>after600": {
+    "estimate": 0.8913691157309904,
+    "ci_low": 0.8720584623861675,
+    "ci_high": 0.9102290718288741
+  },
+  "rewritten H gemma>after600": {
+    "estimate": 0.0014160215261485934,
+    "ci_low": -2.83017149112467e-05,
+    "ci_high": 0.0028748501485346394
+  },
+  "rewritten N deepseek>same150": {
+    "estimate": 0.004178961334718181,
+    "ci_low": 0.0019877441422510157,
+    "ci_high": 0.0064906452288401245
+  },
+  "rewritten G deepseek>same150": {
+    "estimate": 0.019587078572335406,
+    "ci_low": 0.01619073669751452,
+    "ci_high": 0.023092453185733375
+  },
+  "rewritten spread deepseek>same150": {
+    "estimate": 0.8940332016705332,
+    "ci_low": 0.8737614096482821,
+    "ci_high": 0.9136404862801587
+  },
+  "rewritten H deepseek>same150": {
+    "estimate": 0.005000873458443302,
+    "ci_low": 0.0032475409710392726,
+    "ci_high": 0.007043946225798689
+  },
+  "rewritten N gemma>same150": {
+    "estimate": 0.0035291820467442028,
+    "ci_low": 0.0010019953329240983,
+    "ci_high": 0.006296870358500092
+  },
+  "rewritten G gemma>same150": {
+    "estimate": 0.020693930258728628,
+    "ci_low": 0.01650485228133919,
+    "ci_high": 0.025027414777062863
+  },
+  "rewritten spread gemma>same150": {
+    "estimate": 0.8949690660100215,
+    "ci_low": 0.8755878974363626,
+    "ci_high": 0.9146966068011736
+  },
+  "rewritten H gemma>same150": {
+    "estimate": 0.004720028770874158,
+    "ci_low": 0.0027776966268826184,
+    "ci_high": 0.006664790123543718
+  },
+  "rewritten N deepseek>new150": {
+    "estimate": 0.0033521920795891403,
+    "ci_low": 0.0007766903040576128,
+    "ci_high": 0.005834217567551509
+  },
+  "rewritten G deepseek>new150": {
+    "estimate": 0.019248964607262286,
+    "ci_low": 0.01569981014156047,
+    "ci_high": 0.02313117530048413
+  },
+  "rewritten spread deepseek>new150": {
+    "estimate": 0.9017715294677453,
+    "ci_low": 0.8812948006188779,
+    "ci_high": 0.9224138738001747
+  },
+  "rewritten H deepseek>new150": {
+    "estimate": 0.006099452129850502,
+    "ci_low": 0.003931786881323654,
+    "ci_high": 0.00850678588614084
+  },
+  "rewritten N gemma>new150": {
+    "estimate": 0.004246920912118353,
+    "ci_low": 0.0019769407892692905,
+    "ci_high": 0.006561875938907883
+  },
+  "rewritten G gemma>new150": {
+    "estimate": 0.01777546881425176,
+    "ci_low": 0.01411217566709704,
+    "ci_high": 0.021687580602760076
+  },
+  "rewritten spread gemma>new150": {
+    "estimate": 0.9051642124995697,
+    "ci_low": 0.8861930914377129,
+    "ci_high": 0.9243281295724071
+  },
+  "rewritten H gemma>new150": {
+    "estimate": 0.0062570916504926626,
+    "ci_low": 0.00435643233665104,
+    "ci_high": 0.008438541828431612
+  },
+  "rewritten N deepseek>new50": {
+    "estimate": 0.00478064369559659,
+    "ci_low": 0.002074908279554716,
+    "ci_high": 0.007625635111368814
+  },
+  "rewritten G deepseek>new50": {
+    "estimate": 0.017180351991337738,
+    "ci_low": 0.013923802498401855,
+    "ci_high": 0.02082682367978526
+  },
+  "rewritten spread deepseek>new50": {
+    "estimate": 0.9135231998622054,
+    "ci_low": 0.8937042429083457,
+    "ci_high": 0.9333481429466713
+  },
+  "rewritten H deepseek>new50": {
+    "estimate": 0.010079730097831932,
+    "ci_low": 0.007857461486417555,
+    "ci_high": 0.012446694641001612
+  },
+  "rewritten N gemma>new50": {
+    "estimate": 0.002058448494171122,
+    "ci_low": -3.194174737343963e-05,
+    "ci_high": 0.004242867888614079
+  },
+  "rewritten G gemma>new50": {
+    "estimate": 0.019305522144356508,
+    "ci_low": 0.01540456181968146,
+    "ci_high": 0.023200785297060655
+  },
+  "rewritten spread gemma>new50": {
+    "estimate": 0.9104583472714195,
+    "ci_low": 0.8908969656412473,
+    "ci_high": 0.9311716186160772
+  },
+  "rewritten H gemma>new50": {
+    "estimate": 0.0116840055910474,
+    "ci_low": 0.009389164114980994,
+    "ci_high": 0.014133204999548761
+  },
+  "rewritten N single": {
+    "estimate": 0.007894600737296828,
+    "ci_low": 0.006475541848355162,
+    "ci_high": 0.009449640086510745
+  },
+  "rewritten G single": {
+    "estimate": 0.056157671011902895,
+    "ci_low": 0.04933842230515638,
+    "ci_high": 0.06374704673641969
+  },
+  "rewritten H single": {
+    "estimate": 0.0994113155056101,
+    "ci_low": 0.0925212986368934,
+    "ci_high": 0.10651214169523517
+  },
+  "rewritten spread single": {
+    "estimate": 0.7407723923596673,
+    "ci_low": 0.7172716679319132,
+    "ci_high": 0.7631536395524778
+  },
+  "rewritten N after600": {
+    "estimate": 0.004002733369259235,
+    "ci_low": 0.002231745802783177,
+    "ci_high": 0.005849325821508969
+  },
+  "rewritten G after600": {
+    "estimate": 0.021583083969870354,
+    "ci_low": 0.01850196591132811,
+    "ci_high": 0.024874966260672045
+  },
+  "rewritten H after600": {
+    "estimate": 0.0010287773294939907,
+    "ci_low": -0.00018948071899919702,
+    "ci_high": 0.0022503738374865796
+  },
+  "rewritten spread after600": {
+    "estimate": 0.8918940229029262,
+    "ci_low": 0.8727343242181191,
+    "ci_high": 0.9102858890502699
+  },
+  "rewritten N same150": {
+    "estimate": 0.003854071690731192,
+    "ci_low": 0.0020939855606126106,
+    "ci_high": 0.0058529131035098035
+  },
+  "rewritten G same150": {
+    "estimate": 0.020140504415532015,
+    "ci_low": 0.017020752701423905,
+    "ci_high": 0.023268608777959707
+  },
+  "rewritten H same150": {
+    "estimate": 0.0048604511146587304,
+    "ci_low": 0.003320965395699196,
+    "ci_high": 0.006481139416428275
+  },
+  "rewritten spread same150": {
+    "estimate": 0.8945011338402773,
+    "ci_low": 0.874677011468247,
+    "ci_high": 0.913649586219661
+  },
+  "rewritten N new150": {
+    "estimate": 0.0037995564958537465,
+    "ci_low": 0.0022354736946520026,
+    "ci_high": 0.005513751436392709
+  },
+  "rewritten G new150": {
+    "estimate": 0.01851221671075702,
+    "ci_low": 0.015577982844226661,
+    "ci_high": 0.021765227717728243
+  },
+  "rewritten H new150": {
+    "estimate": 0.006178271890171582,
+    "ci_low": 0.0044457263153995195,
+    "ci_high": 0.008165802628603105
+  },
+  "rewritten spread new150": {
+    "estimate": 0.9034678709836574,
+    "ci_low": 0.8839575622808346,
+    "ci_high": 0.9229276294193751
+  },
+  "rewritten N new50": {
+    "estimate": 0.003419546094883856,
+    "ci_low": 0.0016501993911643433,
+    "ci_high": 0.005208685063261178
+  },
+  "rewritten G new50": {
+    "estimate": 0.018242937067847124,
+    "ci_low": 0.01536994670710774,
+    "ci_high": 0.02141815815863829
+  },
+  "rewritten H new50": {
+    "estimate": 0.010881867844439666,
+    "ci_low": 0.008899325275308234,
+    "ci_high": 0.01304903080830483
+  },
+  "rewritten spread new50": {
+    "estimate": 0.9119907735668125,
+    "ci_low": 0.8926431594691113,
+    "ci_high": 0.931686745854696
+  },
+  "rewritten c_H virtual": {
+    "estimate": 0.15154282666392838,
+    "ci_low": 0.13551002082801883,
+    "ci_high": 0.16890089013740028
+  },
+  "rewritten c_spread virtual": {
+    "estimate": 0.12145175487683502,
+    "ci_low": 0.10613079614999177,
+    "ci_high": 0.13823827540842215
+  },
+  "rewritten G virtual - single": {
+    "estimate": -0.010226327387770628,
+    "ci_low": -0.01212991612678473,
+    "ci_high": -0.008484744668698845
+  },
+  "rewritten M virtual deepseek": {
+    "estimate": -0.0016000051900214771,
+    "ci_low": -0.0038278628788324482,
+    "ci_high": 0.0006676822971312028
+  },
+  "rewritten M virtual gemma": {
+    "estimate": 0.0011482244676789032,
+    "ci_low": -0.00134282364388122,
+    "ci_high": 0.003826551041302192
+  },
+  "rewritten M virtual glm": {
+    "estimate": -0.0109629624547677,
+    "ci_low": -0.012488673340612185,
+    "ci_high": -0.009279622311957258
+  },
+  "rewritten U - G single": {
+    "estimate": 0.00012799964025253519,
+    "ci_low": -0.009501446587186883,
+    "ci_high": 0.010251818804287048
+  },
+  "rewritten U - G virtual": {
+    "estimate": 0.010354327028023164,
+    "ci_low": 0.001096536432860982,
+    "ci_high": 0.020511796663401787
+  },
+  "rewritten U - G human": {
+    "estimate": 0.03211794442239603,
+    "ci_low": 0.0236786285799132,
+    "ci_high": 0.041138142824092665
+  },
+  "rewritten U - G after600": {
+    "estimate": 0.034702586682285076,
+    "ci_low": 0.026638043284278,
+    "ci_high": 0.043555988573038086
+  },
+  "rewritten U - G same150": {
+    "estimate": 0.036145166236623415,
+    "ci_low": 0.027812673491174222,
+    "ci_high": 0.04514451361019617
+  },
+  "rewritten U - G new150": {
+    "estimate": 0.03777345394139841,
+    "ci_low": 0.029613874622441725,
+    "ci_high": 0.04684282088548512
+  },
+  "rewritten U - G new50": {
+    "estimate": 0.038042733584308305,
+    "ci_low": 0.02992726017911965,
+    "ci_high": 0.04705438157906496
+  },
+  "rewritten spread single - human": {
+    "estimate": -0.15506063195226194,
+    "ci_low": -0.17009764676179645,
+    "ci_high": -0.1402216258715774
+  },
+  "rewritten spread virtual - human": {
+    "estimate": -0.1362282460893487,
+    "ci_low": -0.15171102441618287,
+    "ci_high": -0.12158720253233443
+  },
+  "rewritten spread untuned - human": {
+    "estimate": -0.08538697491165514,
+    "ci_low": -0.09656471107781067,
+    "ci_high": -0.07421052442731091
+  },
+  "rewritten spread after600 - human": {
+    "estimate": -0.003939001409003051,
+    "ci_low": -0.009392954687991072,
+    "ci_high": 0.0014515167416992872
+  },
+  "rewritten spread same150 - human": {
+    "estimate": -0.001331890471651942,
+    "ci_low": -0.007702213847684433,
+    "ci_high": 0.004948291231666991
+  },
+  "rewritten spread new150 - human": {
+    "estimate": 0.0076348466717282015,
+    "ci_low": 0.0011445921214795166,
+    "ci_high": 0.01435712159655854
+  },
+  "rewritten spread new50 - human": {
+    "estimate": 0.016157749254883225,
+    "ci_low": 0.008458984031047887,
+    "ci_high": 0.024103141878843125
+  },
+  "style": {
+    "deepseek written": {
+      "mean_words": 62.07902952457408,
+      "formatted_share": 0.21362947105521363
+    },
+    "deepseek rewritten": {
+      "mean_words": 79.7006511461957,
+      "formatted_share": 0.08313263758808313
+    },
+    "deepseek>after600 written": {
+      "mean_words": 89.28753566333809,
+      "formatted_share": 0.46478245363766046
+    },
+    "deepseek>after600 rewritten": {
+      "mean_words": 88.6194721825963,
+      "formatted_share": 0.07257489300998574
+    },
+    "deepseek>new150 written": {
+      "mean_words": 83.34155023582807,
+      "formatted_share": 0.38738097356945805
+    },
+    "deepseek>new150 rewritten": {
+      "mean_words": 83.76079024650707,
+      "formatted_share": 0.0639850493904067
+    },
+    "deepseek>new50 written": {
+      "mean_words": 77.28650334075724,
+      "formatted_share": 0.3606236080178174
+    },
+    "deepseek>new50 rewritten": {
+      "mean_words": 78.09273942093542,
+      "formatted_share": 0.06690423162583518
+    },
+    "deepseek>same150 written": {
+      "mean_words": 86.47079221125634,
+      "formatted_share": 0.422690495243176
+    },
+    "deepseek>same150 rewritten": {
+      "mean_words": 86.57686494176225,
+      "formatted_share": 0.07237485551702676
+    },
+    "gemma written": {
+      "mean_words": 83.05645667174478,
+      "formatted_share": 0.40639842279774174
+    },
+    "gemma rewritten": {
+      "mean_words": 93.32314723541536,
+      "formatted_share": 0.09499059055470921
+    },
+    "gemma>after600 written": {
+      "mean_words": 89.93713215623328,
+      "formatted_share": 0.4777956126270733
+    },
+    "gemma>after600 rewritten": {
+      "mean_words": 89.20269306224363,
+      "formatted_share": 0.07160691992152667
+    },
+    "gemma>new150 written": {
+      "mean_words": 85.54564869193807,
+      "formatted_share": 0.4005161060686955
+    },
+    "gemma>new150 rewritten": {
+      "mean_words": 84.87097348282613,
+      "formatted_share": 0.06611496707599217
+    },
+    "gemma>new50 written": {
+      "mean_words": 79.44037106413344,
+      "formatted_share": 0.3613415395593613
+    },
+    "gemma>new50 rewritten": {
+      "mean_words": 79.65944161983766,
+      "formatted_share": 0.06306306306306306
+    },
+    "gemma>same150 written": {
+      "mean_words": 88.10655518989593,
+      "formatted_share": 0.44054078093035665
+    },
+    "gemma>same150 rewritten": {
+      "mean_words": 87.65898781464023,
+      "formatted_share": 0.0733789913724095
+    },
+    "glm written": {
+      "mean_words": 81.1513450917513,
+      "formatted_share": 0.4058435774095849
+    },
+    "glm rewritten": {
+      "mean_words": 95.08471405665419,
+      "formatted_share": 0.1025298414395154
+    },
+    "human written": {
+      "mean_words": 88.7471284836613,
+      "formatted_share": 0.48018876324459087
+    },
+    "human rewritten": {
+      "mean_words": 87.19686581782567,
+      "formatted_share": 0.06989582405840976
+    },
+    "untuned written": {
+      "mean_words": 104.92009987515605,
+      "formatted_share": 0.4308899589798466
+    },
+    "untuned rewritten": {
+      "mean_words": 102.7207062600321,
+      "formatted_share": 0.08756911004102015
+    }
+  }
+}

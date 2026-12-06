@@ -954,3 +954,80 @@ main_marker_replication:
   bootstrap: 2000
   bootstrap_seed: 0
   ci_level: 0.95
+
+mixed_teacher_students:
+  # Does training on a mixture of the three teachers move students toward the human-data students,
+  # restore the spread of each student's own answers, or change how close the bases come? Raised by an
+  # outside advisor (2026-12-05), who proposed mixing teachers as a remedy. Locked before any mixed
+  # training file is built and before any of these runs is trained or sampled.
+  # Mixed teacher: the 4,938 main-grid training prompts (extra_students.training_prompts), sorted by
+  #   stable_seed("mixed", prompt) and shuffled with partition_seed, are cut in that order into
+  #   len(teachers) blocks of equal size, and block k goes to teachers[k]. Every mixed student uses this
+  #   one assignment, so the mixed students share one composite teacher that answers each prompt as its
+  #   assigned teacher does, as the students of one main-grid teacher share that teacher.
+  # Students: bases X and Y, seeds 0 and 1, named <base>__mixed__s<seed>, stage `mixed`. The student of
+  #   a base and seed trains on draw draws[base][position of the seed]: for every prompt, the answer of
+  #   its assigned teacher in that draw (runs/train_data/<teacher>_rep<draw>.jsonl). A prompt whose
+  #   assigned teacher has no answer in that draw is left out. Draws 4 and 5 train only the seed-2
+  #   main-grid students of X and Y, and draws 6 and 7 only SmolLM3 students, so no student that the
+  #   analysis compares trains on a mixed student's draw, and no two mixed students share a draw.
+  #   Trained from the untuned base with the main_grid recipe (max_steps, batch_size, grad_accum,
+  #   learning_rate, lora_r, lora_alpha, max_length) and LoRA seed = seed; sampled like main-grid
+  #   students (main_grid samples_per_prompt and gen_batch, the main sampling settings, the main test
+  #   prompts).
+  teachers: [deepseek, gemma, glm]
+  bases: [X, Y]
+  seeds: [0, 1]
+  draws:
+    X: [4, 6]
+    Y: [5, 7]
+  partition_seed: 20261205
+
+mixed_teacher_analysis:
+  # Analysis of mixed_teacher_students, locked with it. Answers, rewrites (the mixed students' into
+  # runs/style_norm/mixed_teacher_students.jsonl), prompts and embedder are handled as in
+  # second_stage_analysis: one word budget per prompt across both stages and every group below, on the
+  # prompts where every student has min_pairs usable rewrites.
+  # Groups, on bases X and Y with seeds 0 and 1 unless stated:
+  #   mixed    the four mixed students
+  #   single   the main-grid students of every teacher in mixed_teacher_students.teachers; each teacher t
+  #            is its own group, and a quantity of single is the mean over t
+  #   virtual  for each base and seed, the pooled first min_pairs answers of the single students of that
+  #            base and seed, one block per teacher: the answers of a student that reproduces the equal
+  #            mixture of the three teachers' students exactly
+  #   human    the human-data students
+  #   untuned  the untuned bases (one run per base)
+  #   later    each later stage of second_stage_analysis (after600, same150, new150, new50), with
+  #            teachers deepseek and gemma; descriptive only
+  # d is the energy distance on embeddings, averaged over prompts. For a group F with students x<F i:
+  #   N_F      = mean over bases of d(x<F 0, x<F 1)
+  #   H_F      = mean over bases and seeds i, j of d(x<F i, x<human j) - (N_F + N_human) / 2, the
+  #              distance to the human-data students on the same base without seed noise
+  #   G_F      = mean over seeds i, j of d(X<F i, Y<F j) - N_F, the distance between the bases
+  #   spread_F = mean over students of the mean Euclidean distance between two of the student's own
+  #              answers to a prompt (the within-group term of d) over the answers that enter d
+  #   U        = d(X untuned, Y untuned)
+  #   M_F,t    = mean over bases and seeds i, j of d(x<F i, x<t j) - (N_F + N_t) / 2 for each teacher t
+  #              and F in mixed and virtual: how close the mixture sits to each teacher's students
+  # Derived, for F in mixed and virtual: c_H,F = 1 - H_F / H_single, the share of the single students'
+  # distance to the human-data students that F closes; c_spread,F = (spread_F - spread_single) /
+  # (spread_human - spread_single), the same share for spread; and G_F - G_single. Also mixed - virtual
+  # for H, spread and G, U - G_F for every group, and spread_F - spread_human for every group. One
+  # prompt bootstrap for every quantity, written and rewritten. Also reported: the mean words and
+  # formatted share of every group, written and rewritten.
+  # Readings (written; rewritten also reported), for the mixed students:
+  #   toward humans: MOVES_TOWARD_HUMANS if the lower end of c_H is at least toward_at,
+  #     STAYS_WITH_TEACHERS if its upper end is below toward_at, PARTWAY otherwise
+  #   spread: the same with c_spread
+  #   bases: CLOSER if the interval of G_mixed - G_single lies below 0, FARTHER if it lies above 0,
+  #     NOT_DIFFERENT otherwise
+  # Prediction: STAYS_WITH_TEACHERS on both, with c_H and c_spread near those of the virtual mixture,
+  # and not FARTHER. The mean embedding of an equal mixture is the mean of the three, so a student that
+  # learns the mixture lowers H by a third of the mean T - N between teachers (about 0.016 of about
+  # 0.13) and raises spread by about a third of T (about 0.02 of a gap of about 0.18), and its G is at
+  # most the mean G of the single students.
+  toward_at: 0.5
+  embedder: sentence-transformers/all-mpnet-base-v2
+  bootstrap: 2000
+  bootstrap_seed: 0
+  ci_level: 0.95

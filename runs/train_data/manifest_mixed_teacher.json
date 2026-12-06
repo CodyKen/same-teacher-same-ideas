@@ -1,0 +1,80 @@
+{
+  "section": "mixed_teacher_students",
+  "prompts": 4938,
+  "runs": [
+    {
+      "student": "X__mixed__s0",
+      "stage": "mixed",
+      "base": "X",
+      "model": "Qwen/Qwen3-4B-Base",
+      "teacher": "mixed",
+      "seed": 0,
+      "draw": 4,
+      "train_file": "X__mixed__s0.jsonl",
+      "examples": 4936,
+      "per_teacher": {
+        "gemma": 1645,
+        "glm": 1645,
+        "deepseek": 1646
+      },
+      "left_out": 2
+    },
+    {
+      "student": "X__mixed__s1",
+      "stage": "mixed",
+      "base": "X",
+      "model": "Qwen/Qwen3-4B-Base",
+      "teacher": "mixed",
+      "seed": 1,
+      "draw": 6,
+      "train_file": "X__mixed__s1.jsonl",
+      "examples": 4937,
+      "per_teacher": {
+        "gemma": 1646,
+        "glm": 1645,
+        "deepseek": 1646
+      },
+      "left_out": 1
+    },
+    {
+      "student": "Y__mixed__s0",
+      "stage": "mixed",
+      "base": "Y",
+      "model": "allenai/Olmo-3-1025-7B",
+      "teacher": "mixed",
+      "seed": 0,
+      "draw": 5,
+      "train_file": "Y__mixed__s0.jsonl",
+      "examples": 4938,
+      "per_teacher": {
+        "gemma": 1646,
+        "glm": 1646,
+        "deepseek": 1646
+      },
+      "left_out": 0
+    },
+    {
+      "student": "Y__mixed__s1",
+      "stage": "mixed",
+      "base": "Y",
+      "model": "allenai/Olmo-3-1025-7B",
+      "teacher": "mixed",
+      "seed": 1,
+      "draw": 7,
+      "train_file": "Y__mixed__s1.jsonl",
+      "examples": 4937,
+      "per_teacher": {
+        "gemma": 1646,
+        "glm": 1645,
+        "deepseek": 1646
+      },
+      "left_out": 1
+    }
+  ],
+  "sha256": {
+    "X__mixed__s0": "e2e35ca6d735d67bf6fc4c10b9bd971ddc56a3804c2bd56e608e7e62c77501f0",
+    "X__mixed__s1": "1f5a42b31989f6de1fa5f39d5f44cf16a4223d88f87bcff46f1dd32345ab2c22",
+    "Y__mixed__s0": "243968869352b0377c1c0e0d967ed3ba184fce4f68e066c4e9522c4e0ff03b85",
+    "Y__mixed__s1": "13bb177e6110c5c224c027409320e4d9cb91c9821f7466608fa3627dfb036b14"
+  }
+}

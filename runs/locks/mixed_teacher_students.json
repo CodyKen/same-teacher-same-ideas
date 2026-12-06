@@ -1,0 +1,31 @@
+{
+  "section": "mixed_teacher_students",
+  "sha256": "52d4dc7a866f031b7ced901fb7112e567a848a22f65ce8151feea03730092571",
+  "locked_at": "2026-12-05T20:49:14.377760+00:00",
+  "values": {
+    "teachers": [
+      "deepseek",
+      "gemma",
+      "glm"
+    ],
+    "bases": [
+      "X",
+      "Y"
+    ],
+    "seeds": [
+      0,
+      1
+    ],
+    "draws": {
+      "X": [
+        4,
+        6
+      ],
+      "Y": [
+        5,
+        7
+      ]
+    },
+    "partition_seed": 20261205
+  }
+}
